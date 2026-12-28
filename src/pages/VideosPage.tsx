@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Lock, PlayCircle, Search, X } from 'lucide-react';
+import { Lock, MessageCircle, PlayCircle, Search, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { fetchProtectedRecordedVideos } from '../lib/firestoreService';
 import { GRADE_OPTIONS, RecordedVideo } from '../types/platform';
-import { extractYoutubeId, sanitizeSafeUrl } from '../utils/validation';
+import { extractYoutubeId, formatWhatsAppUrl, sanitizeSafeUrl } from '../utils/validation';
 
 export function VideosPage() {
-  const { user, studentRecord, isAdmin, authReady } = useAuth();
+  const { user, studentRecord, isAdmin, authReady, settings } = useAuth();
   const [videos, setVideos] = useState<RecordedVideo[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -16,6 +16,10 @@ export function VideosPage() {
 
   const authorized = Boolean(
     isAdmin || studentRecord?.hasOnlineAccess || studentRecord?.hasTutesAccess
+  );
+  const waUrl = formatWhatsAppUrl(
+    settings.whatsappNumber,
+    'Hello Sir, I would like to inquire about recorded O/L Science video lessons.'
   );
 
   useEffect(() => {
@@ -66,7 +70,9 @@ export function VideosPage() {
             <div className="space-y-2">
               <h2 className="text-xl font-bold text-[#183153]">Approved Students Only</h2>
               <p className="text-sm text-[#64748B] max-w-xl leading-relaxed">
-                Sign in with an approved account to stream recorded class lessons. Looking for free public lessons? Visit our{' '}
+                {settings.studentLoginEnabled
+                  ? 'Sign in with an approved account to stream recorded class lessons. Looking for free public lessons? Visit our '
+                  : 'Student Login is currently disabled. Recorded class replays are shared directly by the teacher with enrolled students. Looking for free public lessons? Visit our '}
                 <Link to="/youtube" className="text-[#2196D2] font-semibold underline underline-offset-4">
                   YouTube Videos
                 </Link>{' '}
@@ -75,18 +81,40 @@ export function VideosPage() {
             </div>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link
-              to={user ? '/student' : '/login'}
-              className="btn-blue-gradient px-5 py-2.5 rounded-xl text-sm font-semibold"
-            >
-              {user ? 'Student Portal' : 'Student Login'}
-            </Link>
-            <Link
-              to="/register?type=online"
-              className="px-5 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-[#183153] text-sm font-semibold hover:bg-[#F0F9FF]"
-            >
-              Register for Classes
-            </Link>
+            {settings.studentLoginEnabled ? (
+              <>
+                <Link
+                  to={user ? '/student' : '/login'}
+                  className="btn-blue-gradient px-5 py-2.5 rounded-xl text-sm font-semibold"
+                >
+                  {user ? 'Student Portal' : 'Student Login'}
+                </Link>
+                <Link
+                  to="/register?type=online"
+                  className="px-5 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-[#183153] text-sm font-semibold hover:bg-[#F0F9FF]"
+                >
+                  Register for Classes
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/register?type=online"
+                  className="btn-blue-gradient px-5 py-2.5 rounded-xl text-sm font-semibold"
+                >
+                  Register for Classes
+                </Link>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-[#183153] text-sm font-semibold hover:bg-[#F0F9FF]"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#2196D2]" />
+                  Contact on WhatsApp
+                </a>
+              </>
+            )}
           </div>
         </div>
       ) : (

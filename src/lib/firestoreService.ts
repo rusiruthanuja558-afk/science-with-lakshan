@@ -48,7 +48,12 @@ export async function fetchWebsiteSettings(): Promise<WebsiteSettings> {
   try {
     const snap = await getDoc(doc(db, 'websiteSettings', 'main'));
     if (!snap.exists()) return DEFAULT_WEBSITE_SETTINGS;
-    return { ...DEFAULT_WEBSITE_SETTINGS, ...(snap.data() as Partial<WebsiteSettings>) };
+    const data = snap.data() as Partial<WebsiteSettings>;
+    return {
+      ...DEFAULT_WEBSITE_SETTINGS,
+      ...data,
+      studentLoginEnabled: Boolean(data.studentLoginEnabled),
+    };
   } catch (error) {
     handleFirestoreError(error, OperationType.GET, path);
   }
@@ -97,6 +102,7 @@ export async function saveWebsiteSettings(settings: Partial<WebsiteSettings>): P
         1000
       ),
       paymentGatewayConfigured: Boolean(settings.paymentGatewayConfigured),
+      studentLoginEnabled: Boolean(settings.studentLoginEnabled),
       updatedAt: serverTimestamp(),
     };
     await setDoc(doc(db, 'websiteSettings', 'main'), payload);
@@ -274,7 +280,7 @@ export async function submitContactMessage(input: {
   mobile: string;
   email?: string;
   message: string;
-}): Promise<void> {
+}): Promise<string> {
   const path = 'contactMessages';
   try {
     const payload: Record<string, unknown> = {
@@ -286,7 +292,8 @@ export async function submitContactMessage(input: {
     if (input.email && input.email.trim()) {
       payload.email = sanitizeText(input.email, 160);
     }
-    await addDoc(collection(db, path), payload);
+    const ref = await addDoc(collection(db, path), payload);
+    return ref.id;
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, path);
   }

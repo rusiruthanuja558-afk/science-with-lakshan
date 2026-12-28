@@ -229,7 +229,7 @@ export function ExploreSciencePage() {
                     return (
                       <li key={unit.id}>
                         <Link
-                          to={subMeta.route}
+                          to={`${subMeta.route}?lesson=${encodeURIComponent(unit.id)}`}
                           className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#F0F9FF] transition-colors"
                         >
                           <div className="min-w-0">

@@ -266,6 +266,7 @@ export interface WebsiteSettings {
   promoPosterUrl: string;
   promoPdfUrl: string;
   paymentGatewayConfigured: boolean;
+  studentLoginEnabled: boolean;
   updatedAt?: unknown;
 }
 
@@ -323,6 +324,7 @@ export const DEFAULT_WEBSITE_SETTINGS: WebsiteSettings = {
   promoPosterUrl: CLIENT_ASSETS.classPosterImage,
   promoPdfUrl: CLIENT_ASSETS.classAdPdf,
   paymentGatewayConfigured: false,
+  studentLoginEnabled: false,
 };
 
 /**

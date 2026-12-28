@@ -19,6 +19,8 @@ import { LoginPage } from './pages/LoginPage';
 import { StudentDashboardPage } from './pages/StudentDashboardPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { ExploreSciencePage } from './pages/ExploreSciencePage';
+import { LessonsPage } from './pages/LessonsPage';
+import { LearningResourcesPage } from './pages/LearningResourcesPage';
 import { BiologyPage } from './pages/explore/BiologyPage';
 import { ChemistryPage } from './pages/explore/ChemistryPage';
 import { PhysicsPage } from './pages/explore/PhysicsPage';
@@ -152,6 +154,22 @@ export default function App() {
                 element={
                   <PublicLayout>
                     <ExploreSciencePage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/lessons"
+                element={
+                  <PublicLayout>
+                    <LessonsPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/resources"
+                element={
+                  <PublicLayout>
+                    <LearningResourcesPage />
                   </PublicLayout>
                 }
               />

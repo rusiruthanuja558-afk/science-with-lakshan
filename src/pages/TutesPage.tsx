@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, FileText, Lock, Search } from 'lucide-react';
+import { Download, FileText, Lock, MessageCircle, Search } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { fetchProtectedTutes } from '../lib/firestoreService';
 import { CLIENT_ASSETS, GRADE_OPTIONS, TuteResource } from '../types/platform';
-import { sanitizeSafeUrl } from '../utils/validation';
+import { formatWhatsAppUrl, sanitizeSafeUrl } from '../utils/validation';
 import { PdfAdModal } from '../components/PdfAdModal';
 
 export function TutesPage() {
@@ -16,6 +16,10 @@ export function TutesPage() {
   const [previewTute, setPreviewTute] = useState<{ title: string; url: string; subtitle: string } | null>(null);
 
   const authorized = Boolean(isAdmin || studentRecord?.hasTutesAccess);
+  const waUrl = formatWhatsAppUrl(
+    settings.whatsappNumber,
+    'Hello Sir, I would like to inquire about O/L Science PDF tutes and lesson notes.'
+  );
 
   useEffect(() => {
     if (!authReady) return;
@@ -66,27 +70,55 @@ export function TutesPage() {
               <Lock className="w-5 h-5" />
             </div>
             <div className="space-y-2">
-              <h2 className="text-xl font-bold text-[#183153]">Student Authorization Required</h2>
+              <h2 className="text-xl font-bold text-[#183153]">
+                {settings.studentLoginEnabled
+                  ? 'Student Authorization Required'
+                  : 'Shared with Enrolled Students'}
+              </h2>
               <p className="text-sm text-[#64748B] max-w-xl leading-relaxed">
-                {user
-                  ? 'Your student account does not yet have access to protected PDF tutes. If you recently submitted a registration form, please wait for the teacher to approve your enrollment.'
-                  : 'Sign in with your registered student account to access protected PDF lesson notes and tutes.'}
+                {settings.studentLoginEnabled
+                  ? user
+                    ? 'Your student account does not yet have access to protected PDF tutes. If you recently submitted a registration form, please wait for the teacher to approve your enrollment.'
+                    : 'Sign in with your registered student account to access protected PDF lesson notes and tutes.'
+                  : 'Student Login is currently disabled. Protected lesson PDFs and tutes are shared directly by the teacher with enrolled students — register for classes or reach out on WhatsApp for details.'}
               </p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link
-              to={user ? '/student' : '/login'}
-              className="btn-blue-gradient px-5 py-2.5 rounded-xl text-sm font-semibold"
-            >
-              {user ? 'View Student Portal' : 'Student Login'}
-            </Link>
-            <Link
-              to="/register"
-              className="px-5 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-[#183153] text-sm font-semibold hover:bg-[#F0F9FF]"
-            >
-              Register for Classes
-            </Link>
+            {settings.studentLoginEnabled ? (
+              <>
+                <Link
+                  to={user ? '/student' : '/login'}
+                  className="btn-blue-gradient px-5 py-2.5 rounded-xl text-sm font-semibold"
+                >
+                  {user ? 'View Student Portal' : 'Student Login'}
+                </Link>
+                <Link
+                  to="/register"
+                  className="px-5 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-[#183153] text-sm font-semibold hover:bg-[#F0F9FF]"
+                >
+                  Register for Classes
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/register"
+                  className="btn-blue-gradient px-5 py-2.5 rounded-xl text-sm font-semibold"
+                >
+                  Register for Classes
+                </Link>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-[#183153] text-sm font-semibold hover:bg-[#F0F9FF]"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#2196D2]" />
+                  Contact on WhatsApp
+                </a>
+              </>
+            )}
           </div>
         </div>
       ) : (

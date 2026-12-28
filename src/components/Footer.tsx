@@ -71,8 +71,13 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-[#183153]">Explore Science</h3>
             <ul className="space-y-2 text-sm text-[#64748B]">
               <li>
+                <Link to="/lessons" className="hover:text-[#2196D2] transition-colors">
+                  All Lessons (35 Units)
+                </Link>
+              </li>
+              <li>
                 <Link to="/explore-science" className="hover:text-[#2196D2] transition-colors">
-                  Explore Science Hub
+                  Science Topics
                 </Link>
               </li>
               <li>
@@ -91,8 +96,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/tutes" className="hover:text-[#2196D2] transition-colors">
-                  PDF Tutes &amp; Notes
+                <Link to="/resources" className="hover:text-[#2196D2] transition-colors">
+                  Learning Resources
                 </Link>
               </li>
               <li>

@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Lock } from 'lucide-react';
+import { CheckCircle2, Lock, MessageCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { fetchClasses, submitRegistration } from '../lib/firestoreService';
+import { fetchClasses, submitContactMessage, submitRegistration } from '../lib/firestoreService';
 import { parseFriendlyError } from '../lib/firebase';
 import { ClassType, GRADE_OPTIONS, GradeOption, ScienceClass } from '../types/platform';
-import { validateRegistrationForm, ValidationErrors } from '../utils/validation';
+import { formatWhatsAppUrl, validateRegistrationForm, ValidationErrors } from '../utils/validation';
 
 export function RegisterPage() {
-  const { user, userProfile, signInWithGoogle } = useAuth();
+  const { user, userProfile, settings, signInWithGoogle } = useAuth();
   const [searchParams] = useSearchParams();
+  const studentLoginEnabled = Boolean(settings.studentLoginEnabled);
 
   const initialType: ClassType =
     searchParams.get('type') === 'online' ? 'online' : 'physical';
@@ -77,25 +78,43 @@ export function RegisterPage() {
     setErrors(formErrors);
     if (Object.keys(formErrors).length > 0) return;
 
-    if (!user) {
+    if (!user && studentLoginEnabled) {
       setSubmitError('Please sign in with your student account before submitting registration.');
       return;
     }
 
     setSubmitting(true);
     try {
-      const id = await submitRegistration(user.uid, {
-        fullName,
-        mobile,
-        email,
-        school,
-        grade,
-        classType,
-        preferredClassId: preferredClassId || undefined,
-        preferredClassName,
-        additionalInfo,
-      });
-      setSubmittedId(id);
+      if (user) {
+        const id = await submitRegistration(user.uid, {
+          fullName,
+          mobile,
+          email,
+          school,
+          grade,
+          classType,
+          preferredClassId: preferredClassId || undefined,
+          preferredClassName,
+          additionalInfo,
+        });
+        setSubmittedId(id);
+      } else {
+        const summaryLines = [
+          `[CLASS REGISTRATION - ${classType === 'online' ? 'ONLINE ZOOM' : 'PHYSICAL'}]`,
+          `Grade: ${grade}`,
+          `School: ${school.trim()}`,
+          `Preferred Class / Institute: ${preferredClassName.trim()}`,
+          preferredClassId ? `Class ID: ${preferredClassId}` : '',
+          additionalInfo.trim() ? `Notes: ${additionalInfo.trim()}` : '',
+        ].filter(Boolean);
+        const id = await submitContactMessage({
+          name: fullName.trim(),
+          mobile: mobile.trim(),
+          email: email.trim(),
+          message: summaryLines.join('\n'),
+        });
+        setSubmittedId(id);
+      }
     } catch (err) {
       setSubmitError(parseFriendlyError(err));
     } finally {
@@ -104,6 +123,10 @@ export function RegisterPage() {
   };
 
   if (submittedId) {
+    const waUrl = formatWhatsAppUrl(
+      settings.whatsappNumber,
+      `Hello Sir, I just submitted my ${classType === 'online' ? 'Online' : 'Physical'} Science class registration (${grade}). Name: ${fullName.trim()}, Ref: ${submittedId}`
+    );
     return (
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="edu-card rounded-2xl p-8 sm:p-10 text-center space-y-5">
@@ -114,15 +137,41 @@ export function RegisterPage() {
             Registration Submitted
           </h1>
           <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-            Your application for <strong>{classType === 'online' ? 'Online Classes' : 'Physical Classes'}</strong> has been saved with status <strong>Pending Review</strong>. Once the teacher approves your registration, learning resources and Zoom access (if applicable) will unlock inside your Student Portal.
+            {user && studentLoginEnabled ? (
+              <>
+                Your application for <strong>{classType === 'online' ? 'Online Classes' : 'Physical Classes'}</strong> has been saved with status <strong>Pending Review</strong>. Once the teacher approves your registration, learning resources and Zoom access (if applicable) will unlock inside your Student Portal.
+              </>
+            ) : (
+              <>
+                Your application for <strong>{classType === 'online' ? 'Online Classes' : 'Physical Classes'}</strong> ({grade}) has been sent directly to the teacher. You will be contacted via WhatsApp or phone with class confirmation details.
+              </>
+            )}
           </p>
           <p className="text-xs font-mono text-[#64748B]">Reference ID: {submittedId}</p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+            {user && studentLoginEnabled ? (
+              <Link
+                to="/student"
+                className="btn-blue-gradient inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold"
+              >
+                Track Status in Student Portal
+              </Link>
+            ) : (
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-blue-gradient inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Confirm on WhatsApp
+              </a>
+            )}
             <Link
-              to="/student"
-              className="btn-blue-gradient inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold"
+              to="/"
+              className="px-4 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-sm font-semibold text-[#183153] hover:bg-[#F0F9FF]"
             >
-              Track Status in Student Portal
+              Back to Home
             </Link>
             <button
               type="button"
@@ -153,7 +202,7 @@ export function RegisterPage() {
         </p>
       </div>
 
-      {!user && (
+      {!user && studentLoginEnabled && (
         <div className="bg-[#F0F9FF] border border-[#DDF2FF] text-[#183153] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <Lock className="w-5 h-5 text-[#2196D2] shrink-0 mt-0.5" />

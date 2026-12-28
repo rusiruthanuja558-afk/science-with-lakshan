@@ -18,12 +18,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     font-family: var(--font-sans);
     background-color: #FFFFFF;
     color: #183153;
   }
 
   body {
+    overflow-x: clip;
     background-color: #FFFFFF;
     color: #183153;
   }
@@ -40,6 +42,12 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  /* Clean accessible focus rings (in base layer so Tailwind utilities can override when a parent uses focus-within) */
+  :focus-visible {
+    outline: 2px solid #2196D2;
+    outline-offset: 2px;
+  }
 }
 
 /* Subtle light-blue science blueprint grid */
@@ -55,12 +63,15 @@
   background-color: #FFFFFF;
   border: 1px solid #DDF2FF;
   box-shadow: 0 8px 26px -12px rgba(33, 150, 210, 0.16), 0 2px 8px -4px rgba(24, 49, 83, 0.06);
-  transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+  transition: box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .edu-card:hover {
   border-color: rgba(33, 150, 210, 0.45);
   box-shadow: 0 14px 36px -12px rgba(33, 150, 210, 0.24), 0 4px 12px -4px rgba(24, 49, 83, 0.08);
+  transform: translateY(-2px);
 }
 
 /* Primary blue gradient button */
@@ -136,8 +147,12 @@
   }
 }
 
-/* Clean accessible focus rings */
-:focus-visible {
-  outline: 2px solid #2196D2;
-  outline-offset: 2px;
+/* Hide browser-native clear button inside search inputs so custom React clear buttons never duplicate */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }

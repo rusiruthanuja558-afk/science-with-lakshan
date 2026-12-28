@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, Lock, PlayCircle, ShieldCheck, Video } from 'lucide-react';
+import { ArrowRight, Calendar, Lock, MessageCircle, PlayCircle, ShieldCheck, Video } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { fetchClasses, fetchProtectedZoomLinks } from '../lib/firestoreService';
 import { ScienceClass, ZoomLink } from '../types/platform';
-import { sanitizeSafeUrl } from '../utils/validation';
+import { formatWhatsAppUrl, sanitizeSafeUrl } from '../utils/validation';
 
 export function OnlineClassesPage() {
   const { settings, user, studentRecord, isAdmin } = useAuth();
@@ -13,6 +13,10 @@ export function OnlineClassesPage() {
   const [loading, setLoading] = useState(true);
 
   const canViewZoom = Boolean(isAdmin || studentRecord?.hasOnlineAccess);
+  const waUrl = formatWhatsAppUrl(
+    settings.whatsappNumber,
+    'Hello Sir, I would like to inquire about Online Science Zoom class links.'
+  );
 
   useEffect(() => {
     void fetchClasses()
@@ -80,25 +84,50 @@ export function OnlineClassesPage() {
               <p className="text-sm text-[#64748B] mt-1">
                 {canViewZoom
                   ? 'Your account is authorized to view active Zoom meeting links below.'
-                  : 'Private Zoom meeting URLs and passcodes are never exposed publicly. Sign in with an approved Online Class student account to unlock access.'}
+                  : settings.studentLoginEnabled
+                  ? 'Private Zoom meeting URLs and passcodes are never exposed publicly. Sign in with an approved Online Class student account to unlock access.'
+                  : 'Private Zoom meeting URLs and passcodes are never exposed publicly. Student Login is currently disabled — register online or contact the teacher on WhatsApp to receive class links directly.'}
               </p>
             </div>
           </div>
 
           {!canViewZoom ? (
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                to={user ? '/student' : '/login'}
-                className="btn-blue-gradient inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
-              >
-                {user ? 'Check Approval Status' : 'Student Login'}
-              </Link>
-              <Link
-                to="/register?type=online"
-                className="text-sm font-semibold text-[#2196D2] hover:underline underline-offset-4"
-              >
-                Submit online registration
-              </Link>
+              {settings.studentLoginEnabled ? (
+                <>
+                  <Link
+                    to={user ? '/student' : '/login'}
+                    className="btn-blue-gradient inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
+                  >
+                    {user ? 'Check Approval Status' : 'Student Login'}
+                  </Link>
+                  <Link
+                    to="/register?type=online"
+                    className="text-sm font-semibold text-[#2196D2] hover:underline underline-offset-4"
+                  >
+                    Submit online registration
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/register?type=online"
+                    className="btn-blue-gradient inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
+                  >
+                    Register Online
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-[#183153] text-sm font-semibold hover:bg-[#F0F9FF]"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#2196D2]" />
+                    Contact on WhatsApp
+                  </a>
+                </>
+              )}
             </div>
           ) : zoomLinks.length === 0 ? (
             <p className="text-sm text-[#64748B] border-t border-[#DDF2FF] pt-4">

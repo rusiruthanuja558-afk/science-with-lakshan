@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CheckCircle2, Lock, Mail } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Info, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { parseFriendlyError } from '../lib/firebase';
 import { BrandLogo } from '../components/BrandLogo';
@@ -9,9 +9,17 @@ import { ScienceBackground } from '../components/ScienceBackground';
 type Mode = 'login' | 'register' | 'reset';
 
 export function LoginPage() {
-  const { user, isAdmin, signInWithGoogle, signInWithEmail, registerWithEmail, resetPassword } =
-    useAuth();
+  const {
+    user,
+    isAdmin,
+    settings,
+    signInWithGoogle,
+    signInWithEmail,
+    registerWithEmail,
+    resetPassword,
+  } = useAuth();
   const navigate = useNavigate();
+  const studentLoginEnabled = Boolean(settings.studentLoginEnabled);
 
   const [mode, setMode] = useState<Mode>('login');
   const [fullName, setFullName] = useState('');
@@ -23,9 +31,15 @@ export function LoginPage() {
 
   useEffect(() => {
     if (user) {
-      navigate(isAdmin ? '/admin' : '/student', { replace: true });
+      navigate(isAdmin ? '/admin' : studentLoginEnabled ? '/student' : '/', { replace: true });
     }
-  }, [user, isAdmin, navigate]);
+  }, [user, isAdmin, studentLoginEnabled, navigate]);
+
+  useEffect(() => {
+    if (!studentLoginEnabled && mode !== 'login') {
+      setMode('login');
+    }
+  }, [studentLoginEnabled, mode]);
 
   const handleGoogle = async () => {
     setError('');
@@ -92,11 +106,15 @@ export function LoginPage() {
               Science with Lakshan
             </h1>
             <p className="text-[#2196D2] font-semibold font-sinhala text-base">
-              සාමාන්‍ය පෙළ විද්‍යාව — සිංහල මාධ්‍ය ශිෂ්‍ය ද්වාරය
+              {studentLoginEnabled
+                ? 'සාමාන්‍ය පෙළ විද්‍යාව — සිංහල මාධ්‍ය ශිෂ්‍ය ද්වාරය'
+                : 'සාමාන්‍ය පෙළ විද්‍යාව — පරිපාලක පිවිසුම'}
             </p>
           </div>
           <p className="text-sm text-[#64748B] leading-relaxed max-w-sm">
-            Sign in securely to track your class registrations, check timetables, download approved PDF tutes, replay recorded lessons, and join protected Zoom sessions.
+            {studentLoginEnabled
+              ? 'Sign in securely to track your class registrations, check timetables, download approved PDF tutes, replay recorded lessons, and join protected Zoom sessions.'
+              : 'The Student Login system is currently turned off. This sign-in screen is reserved for authorized administrator access to manage classes, Explore Science lessons, and site settings.'}
           </p>
         </div>
 
@@ -105,7 +123,11 @@ export function LoginPage() {
             <Lock className="w-3.5 h-3.5 text-[#2196D2]" />
             Protected by Firebase Authentication &amp; Role-Based Security
           </p>
-          <p>Students cannot select administrator privileges during registration.</p>
+          <p>
+            {studentLoginEnabled
+              ? 'Students cannot select administrator privileges during registration.'
+              : 'Students can register for classes and browse Explore Science without logging in.'}
+          </p>
         </div>
       </div>
 
@@ -116,20 +138,63 @@ export function LoginPage() {
             <BrandLogo size="md" />
             <div>
               <p className="text-base font-bold text-[#183153]">Science with Lakshan</p>
-              <p className="text-xs text-[#64748B]">Student &amp; Teacher Portal</p>
+              <p className="text-xs text-[#64748B]">
+                {studentLoginEnabled ? 'Student & Teacher Portal' : 'Administrator Portal'}
+              </p>
             </div>
           </div>
 
+          {!studentLoginEnabled && (
+            <div className="rounded-xl bg-[#F0F9FF] border border-[#DDF2FF] p-4 space-y-3">
+              <div className="flex items-start gap-2.5">
+                <Info className="w-4 h-4 text-[#2196D2] shrink-0 mt-0.5" />
+                <div className="space-y-1 text-xs sm:text-sm">
+                  <p className="font-bold text-[#183153]">
+                    Student Login is Currently Disabled
+                  </p>
+                  <p className="text-[#64748B] leading-relaxed">
+                    You do not need an account to browse Explore Science, check class timetables, or submit a class registration.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 pl-6">
+                <Link
+                  to="/register"
+                  className="btn-blue-gradient inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold"
+                >
+                  Register for Classes
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  to="/explore-science"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-[#DDF2FF] text-[#183153] hover:bg-[#DDF2FF]/50 text-xs font-semibold"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-[#2196D2]" />
+                  Explore Science
+                </Link>
+              </div>
+            </div>
+          )}
+
           <div className="space-y-1">
             <h2 className="text-2xl font-extrabold text-[#183153] tracking-tight">
-              {mode === 'login' && 'Sign in to your account'}
-              {mode === 'register' && 'Create a student account'}
-              {mode === 'reset' && 'Reset your password'}
+              {!studentLoginEnabled && 'Administrator Sign-In'}
+              {studentLoginEnabled && mode === 'login' && 'Sign in to your account'}
+              {studentLoginEnabled && mode === 'register' && 'Create a student account'}
+              {studentLoginEnabled && mode === 'reset' && 'Reset your password'}
             </h2>
             <p className="text-sm text-[#64748B]">
-              {mode === 'login' && 'Use Google Sign-In or your registered email address.'}
-              {mode === 'register' && 'Individual accounts are created with Student access.'}
-              {mode === 'reset' && 'Enter your email to receive a password reset link.'}
+              {!studentLoginEnabled &&
+                'Authorized teacher sign-in to manage the platform and settings.'}
+              {studentLoginEnabled &&
+                mode === 'login' &&
+                'Use Google Sign-In or your registered email address.'}
+              {studentLoginEnabled &&
+                mode === 'register' &&
+                'Individual accounts are created with Student access.'}
+              {studentLoginEnabled &&
+                mode === 'reset' &&
+                'Enter your email to receive a password reset link.'}
             </p>
           </div>
 
@@ -167,27 +232,29 @@ export function LoginPage() {
             <div className="flex-1 border-t border-[#DDF2FF]" />
           </div>
 
-          {/* Mode Tabs */}
-          <div className="grid grid-cols-3 gap-1 p-1 bg-[#F0F9FF] border border-[#DDF2FF] rounded-xl text-xs font-semibold">
-            {(['login', 'register', 'reset'] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setMode(m);
-                  setError('');
-                  setInfo('');
-                }}
-                className={`py-2 rounded-lg capitalize transition-colors ${
-                  mode === m
-                    ? 'bg-white text-[#2196D2] shadow-[0_2px_8px_-2px_rgba(33,150,210,0.22)]'
-                    : 'text-[#64748B] hover:text-[#183153]'
-                }`}
-              >
-                {m === 'reset' ? 'Reset' : m}
-              </button>
-            ))}
-          </div>
+          {/* Mode Tabs (hidden when student login is turned off) */}
+          {studentLoginEnabled && (
+            <div className="grid grid-cols-3 gap-1 p-1 bg-[#F0F9FF] border border-[#DDF2FF] rounded-xl text-xs font-semibold">
+              {(['login', 'register', 'reset'] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => {
+                    setMode(m);
+                    setError('');
+                    setInfo('');
+                  }}
+                  className={`py-2 rounded-lg capitalize transition-colors ${
+                    mode === m
+                      ? 'bg-white text-[#2196D2] shadow-[0_2px_8px_-2px_rgba(33,150,210,0.22)]'
+                      : 'text-[#64748B] hover:text-[#183153]'
+                  }`}
+                >
+                  {m === 'reset' ? 'Reset' : m}
+                </button>
+              ))}
+            </div>
+          )}
 
           <form onSubmit={(e) => void handleEmailSubmit(e)} className="space-y-4">
             {mode === 'register' && (

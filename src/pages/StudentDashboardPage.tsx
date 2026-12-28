@@ -48,6 +48,7 @@ export function StudentDashboardPage() {
     userProfile,
     studentRecord,
     isAdmin,
+    settings,
     resendVerificationEmail,
     refreshStudentData,
     logout,
@@ -120,6 +121,10 @@ export function StudentDashboardPage() {
         Loading your portal...
       </div>
     );
+  }
+
+  if (!settings.studentLoginEnabled && !isAdmin) {
+    return <Navigate to="/" replace />;
   }
 
   if (!user) {

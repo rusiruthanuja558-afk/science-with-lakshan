@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   BookOpen,
@@ -53,10 +53,17 @@ const TABS: { id: SubjectTab; label: string; icon: React.ComponentType<{ classNa
 export function SubjectPageTemplate({ subjectId }: { subjectId: ScienceSubject }) {
   const meta = SUBJECT_CATALOG.find((s) => s.id === subjectId)!;
   const examGuide = OL_EXAM_PREP_GUIDE[subjectId];
+  const [searchParams] = useSearchParams();
 
-  const [tab, setTab] = useState<SubjectTab>('lessons');
+  const requestedTab = searchParams.get('tab') as SubjectTab | null;
+  const requestedLessonId = searchParams.get('lesson') || '';
+
+  const [tab, setTab] = useState<SubjectTab>(
+    requestedTab && TABS.some((t) => t.id === requestedTab) ? requestedTab : 'lessons'
+  );
   const [gradeFilter, setGradeFilter] = useState<OLGrade | 'All'>('All');
   const [search, setSearch] = useState('');
+  const [highlightedLessonId, setHighlightedLessonId] = useState<string>('');
   const [remoteLessons, setRemoteLessons] = useState<ExploreLesson[]>([]);
   const [remoteQuestions, setRemoteQuestions] = useState<ExploreQuestion[]>([]);
 
@@ -68,6 +75,32 @@ export function SubjectPageTemplate({ subjectId }: { subjectId: ScienceSubject }
       .then((rows) => setRemoteQuestions(rows))
       .catch(() => setRemoteQuestions([]));
   }, [subjectId]);
+
+  useEffect(() => {
+    if (requestedTab && TABS.some((t) => t.id === requestedTab)) {
+      setTab(requestedTab);
+    } else if (requestedLessonId) {
+      setTab('lessons');
+      setGradeFilter('All');
+      setSearch('');
+    }
+  }, [requestedTab, requestedLessonId]);
+
+  useEffect(() => {
+    if (!requestedLessonId || tab !== 'lessons') return;
+    setHighlightedLessonId(requestedLessonId);
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(`lesson-${requestedLessonId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 120);
+    const clearTimer = window.setTimeout(() => setHighlightedLessonId(''), 3200);
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(clearTimer);
+    };
+  }, [requestedLessonId, tab, remoteLessons]);
 
   const allLessons = useMemo(
     () =>
@@ -275,8 +308,13 @@ export function SubjectPageTemplate({ subjectId }: { subjectId: ScienceSubject }
                 const safeDiagramImg = sanitizeSafeUrl(lesson.diagramUrl || '');
                 return (
                   <article
+                    id={`lesson-${lesson.id}`}
                     key={lesson.id}
-                    className="edu-card rounded-2xl p-6 space-y-4"
+                    className={`edu-card rounded-2xl p-6 space-y-4 scroll-mt-24 transition-all ${
+                      highlightedLessonId === lesson.id
+                        ? 'ring-2 ring-[#2196D2] bg-[#F0F9FF]/45'
+                        : ''
+                    }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-[#DDF2FF] pb-3">
                       <div>

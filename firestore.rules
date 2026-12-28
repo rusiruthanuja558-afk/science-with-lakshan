@@ -254,7 +254,7 @@ service cloud.firestore {
           'siteName', 'tagline', 'teacherName', 'qualifications', 'university', 'subject', 'medium',
           'aboutEnglish', 'aboutSinhala', 'onlineOverview', 'whatsappNumber', 'facebookName', 'facebookUrl',
           'tiktokName', 'tiktokUrl', 'logoUrl', 'heroPhotoUrl', 'aboutPhotoUrl', 'promoPosterUrl',
-          'promoPdfUrl', 'paymentGatewayConfigured', 'updatedAt'
+          'promoPdfUrl', 'paymentGatewayConfigured', 'studentLoginEnabled', 'updatedAt'
         ]) &&
         isStr(data.siteName, 2, 120) &&
         isOptStr(data, 'tagline', 200) &&
@@ -277,6 +277,7 @@ service cloud.firestore {
         isOptStr(data, 'promoPosterUrl', 1000) &&
         isOptStr(data, 'promoPdfUrl', 1000) &&
         (!( 'paymentGatewayConfigured' in data ) || data.paymentGatewayConfigured is bool) &&
+        (!( 'studentLoginEnabled' in data ) || data.studentLoginEnabled is bool) &&
         data.updatedAt == request.time;
     }
 

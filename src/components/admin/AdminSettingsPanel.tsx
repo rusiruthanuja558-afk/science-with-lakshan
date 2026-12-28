@@ -169,6 +169,27 @@ export function AdminSettingsPanel({
         </div>
       </div>
 
+      {/* Student Login System Toggle */}
+      <div className="p-4 rounded-xl bg-[#F0F9FF] border border-[#DDF2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p className="text-sm font-bold text-[#183153]">Student Login System</p>
+          <p className="text-xs text-[#64748B] mt-0.5">
+            Currently <strong>{form.studentLoginEnabled ? 'ON' : 'OFF'}</strong>. When turned off, Student Login and the Student Portal are hidden across the public website while Admin login remains available.
+          </p>
+        </div>
+        <label className="inline-flex items-center gap-2.5 cursor-pointer shrink-0 select-none">
+          <input
+            type="checkbox"
+            checked={Boolean(form.studentLoginEnabled)}
+            onChange={(e) => setForm({ ...form, studentLoginEnabled: e.target.checked })}
+            className="w-4 h-4 accent-[#2196D2]"
+          />
+          <span className="text-xs font-semibold text-[#183153]">
+            {form.studentLoginEnabled ? 'Enabled' : 'Disabled'}
+          </span>
+        </label>
+      </div>
+
       {/* Branding Uploads */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#DDF2FF]">
         {(
