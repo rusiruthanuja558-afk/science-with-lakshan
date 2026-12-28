@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny everything
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email_verified == true && (
+        request.auth.token.email == 'thanujarusiru3@gmail.com' ||
+        firestore.exists(/databases/ai-studio-a4914966-ca04-4561-81e3-085d1286dc39/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isApprovedStudent() {
+      return isSignedIn() &&
+        firestore.exists(/databases/ai-studio-a4914966-ca04-4561-81e3-085d1286dc39/documents/students/$(request.auth.uid)) &&
+        firestore.get(/databases/ai-studio-a4914966-ca04-4561-81e3-085d1286dc39/documents/students/$(request.auth.uid)).data.hasTutesAccess == true;
+    }
+
+    // Public branding assets (teacher photos, logo) — write by admin only
+    match /branding/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Protected PDF tutes — read ONLY by admin or approved students
+    match /tutes/{fileName} {
+      allow read: if isAdmin() || isApprovedStudent();
+      allow write: if isAdmin()
+        && request.resource.size < 25 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf';
+      allow delete: if isAdmin();
+    }
+
+    // Protected recorded lesson thumbnails/videos
+    match /recordedVideos/{fileName} {
+      allow read: if isAdmin() || isApprovedStudent();
+      allow write: if isAdmin()
+        && request.resource.size < 100 * 1024 * 1024
+        && (request.resource.contentType.matches('video/.*') || request.resource.contentType.matches('image/.*'));
+      allow delete: if isAdmin();
+    }
+  }
+}

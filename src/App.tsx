@@ -1,0 +1,155 @@
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { AuthProvider } from './context/AuthContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { PublicLayout } from './components/PublicLayout';
+import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
+import { PhysicalClassesPage } from './pages/PhysicalClassesPage';
+import { OnlineClassesPage } from './pages/OnlineClassesPage';
+import { RegisterPage } from './pages/RegisterPage';
+import { TutesPage } from './pages/TutesPage';
+import { VideosPage } from './pages/VideosPage';
+import { YoutubePage } from './pages/YoutubePage';
+import { TimetablePage } from './pages/TimetablePage';
+import { AnnouncementsPage } from './pages/AnnouncementsPage';
+import { ContactPage } from './pages/ContactPage';
+import { LoginPage } from './pages/LoginPage';
+import { StudentDashboardPage } from './pages/StudentDashboardPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
+        <AuthProvider>
+          <BrowserRouter>
+            <ScrollToTop />
+            <Routes>
+              {/* Full-screen standalone Admin Console */}
+              <Route path="/admin" element={<AdminDashboardPage />} />
+
+              {/* Public & Student routes sharing Navbar + Footer */}
+              <Route
+                path="/"
+                element={
+                  <PublicLayout>
+                    <HomePage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/about"
+                element={
+                  <PublicLayout>
+                    <AboutPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/physical-classes"
+                element={
+                  <PublicLayout>
+                    <PhysicalClassesPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/online-classes"
+                element={
+                  <PublicLayout>
+                    <OnlineClassesPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/register"
+                element={
+                  <PublicLayout>
+                    <RegisterPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/tutes"
+                element={
+                  <PublicLayout>
+                    <TutesPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/videos"
+                element={
+                  <PublicLayout>
+                    <VideosPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/youtube"
+                element={
+                  <PublicLayout>
+                    <YoutubePage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/timetable"
+                element={
+                  <PublicLayout>
+                    <TimetablePage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/announcements"
+                element={
+                  <PublicLayout>
+                    <AnnouncementsPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/contact"
+                element={
+                  <PublicLayout>
+                    <ContactPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/login"
+                element={
+                  <PublicLayout>
+                    <LoginPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/student"
+                element={
+                  <PublicLayout>
+                    <StudentDashboardPage />
+                  </PublicLayout>
+                }
+              />
+
+              {/* Fallback */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </MotionConfig>
+    </ErrorBoundary>
+  );
+}

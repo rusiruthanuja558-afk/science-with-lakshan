@@ -1,0 +1,318 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile with PII isolated to owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobile": { "type": "string", "maxLength": 20 },
+        "school": { "type": "string", "maxLength": 160 },
+        "grade": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "accessApproved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "accessApproved", "createdAt", "updatedAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Admin-managed student enrollment and learning resource access permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "mobile": { "type": "string", "maxLength": 20 },
+        "school": { "type": "string", "maxLength": 160 },
+        "grade": { "type": "string", "maxLength": 20 },
+        "enrolledClassIds": { "type": "array" },
+        "hasPhysicalAccess": { "type": "boolean" },
+        "hasOnlineAccess": { "type": "boolean" },
+        "hasTutesAccess": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "grade", "hasPhysicalAccess", "hasOnlineAccess", "hasTutesAccess", "updatedAt"]
+    },
+    "ScienceClass": {
+      "title": "ScienceClass",
+      "description": "Public physical or online class listing without private Zoom links.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "grade": { "type": "string", "enum": ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Paper Class"] },
+        "classType": { "type": "string", "enum": ["physical", "online"] },
+        "medium": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 160 },
+        "day": { "type": "string", "maxLength": 40 },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "endTime": { "type": "string", "maxLength": 20 },
+        "groupLabel": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 800 },
+        "feeLkr": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "grade", "classType", "medium", "location", "day", "startTime", "endTime", "isActive", "createdAt", "updatedAt"]
+    },
+    "ZoomLink": {
+      "title": "ZoomLink",
+      "description": "Protected Zoom meeting credentials visible only to admins and approved online students.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "grade": { "type": "string", "maxLength": 30 },
+        "meetingUrl": { "type": "string", "maxLength": 500 },
+        "meetingId": { "type": "string", "maxLength": 40 },
+        "passcode": { "type": "string", "maxLength": 40 },
+        "scheduleNote": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "className", "grade", "meetingUrl", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Student class registration request awaiting admin review.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 9, "maxLength": 20 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "school": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "grade": { "type": "string", "enum": ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Paper Class"] },
+        "classType": { "type": "string", "enum": ["physical", "online"] },
+        "preferredClassId": { "type": "string", "maxLength": 128 },
+        "preferredClassName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "additionalInfo": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "mobile", "email", "school", "grade", "classType", "preferredClassName", "status", "createdAt", "updatedAt"]
+    },
+    "TuteResource": {
+      "title": "TuteResource",
+      "description": "Protected PDF tute or lesson note visible only to admins and approved students.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "lessonName": { "type": "string", "maxLength": 160 },
+        "grade": { "type": "string", "maxLength": 30 },
+        "category": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 600 },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "downloadUrl": { "type": "string", "maxLength": 1000 },
+        "uploadDate": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "lessonName", "grade", "category", "downloadUrl", "uploadDate", "createdAt", "updatedAt"]
+    },
+    "RecordedVideo": {
+      "title": "RecordedVideo",
+      "description": "Protected recorded lesson video accessible to approved students.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "grade": { "type": "string", "maxLength": 30 },
+        "category": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 600 },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "duration": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "grade", "category", "videoUrl", "createdAt", "updatedAt"]
+    },
+    "YoutubeVideo": {
+      "title": "YoutubeVideo",
+      "description": "Public YouTube lesson video embedded on the website.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "youtubeUrl": { "type": "string", "maxLength": 500 },
+        "youtubeId": { "type": "string", "maxLength": 20, "pattern": "^[a-zA-Z0-9_\\-]{6,20}$" },
+        "grade": { "type": "string", "maxLength": 30 },
+        "category": { "type": "string", "maxLength": 60 },
+        "publishedAt": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "youtubeUrl", "youtubeId", "grade", "category", "publishedAt", "createdAt", "updatedAt"]
+    },
+    "TimetableEntry": {
+      "title": "TimetableEntry",
+      "description": "Public weekly timetable schedule row.",
+      "type": "object",
+      "properties": {
+        "className": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "grade": { "type": "string", "maxLength": 30 },
+        "day": { "type": "string", "maxLength": 30 },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "endTime": { "type": "string", "maxLength": 20 },
+        "classType": { "type": "string", "enum": ["physical", "online"] },
+        "locationOrPlatform": { "type": "string", "maxLength": 160 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["className", "grade", "day", "startTime", "endTime", "classType", "locationOrPlatform", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Public notice or class announcement published by the teacher.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "category": { "type": "string", "enum": ["New Class", "Exam Notice", "New Lesson", "New PDF", "Schedule Change", "Important"] },
+        "grade": { "type": "string", "maxLength": 30 },
+        "isImportant": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "grade", "isImportant", "publishedAt", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public inquiry message readable only by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 9, "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "mobile", "message", "createdAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment tracking record prepared for server-verified PayHere gateway.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "registrationId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 140 },
+        "amountLkr": { "type": "number" },
+        "currency": { "type": "string", "enum": ["LKR"] },
+        "gateway": { "type": "string", "enum": ["payhere"] },
+        "status": { "type": "string", "enum": ["pending_integration", "pending", "verified", "failed"] },
+        "orderId": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "amountLkr", "currency", "gateway", "status", "orderId", "createdAt", "updatedAt"]
+    },
+    "WebsiteSettings": {
+      "title": "WebsiteSettings",
+      "description": "CMS-editable public branding, teacher details, contact info, and media paths.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "qualifications": { "type": "string", "maxLength": 200 },
+        "university": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "medium": { "type": "string", "maxLength": 60 },
+        "aboutEnglish": { "type": "string", "maxLength": 2000 },
+        "aboutSinhala": { "type": "string", "maxLength": 2500 },
+        "onlineOverview": { "type": "string", "maxLength": 1500 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "facebookName": { "type": "string", "maxLength": 120 },
+        "facebookUrl": { "type": "string", "maxLength": 500 },
+        "tiktokName": { "type": "string", "maxLength": 120 },
+        "tiktokUrl": { "type": "string", "maxLength": 500 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "heroPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "aboutPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "promoPosterUrl": { "type": "string", "maxLength": 1000 },
+        "promoPdfUrl": { "type": "string", "maxLength": 1000 },
+        "paymentGatewayConfigured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteName", "teacherName", "qualifications", "university", "subject", "medium", "whatsappNumber", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin UID documents."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated to owner and admin."
+    },
+    "/students/{uid}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Admin-controlled student access permissions and enrolled class IDs."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ScienceClass" },
+      "description": "Public physical and online classes (Zoom links stored separately)."
+    },
+    "/zoomLinks/{classId}": {
+      "schema": { "$ref": "#/entities/ZoomLink" },
+      "description": "Protected Zoom links readable only by admins and approved online students."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Student class registration applications."
+    },
+    "/tutes/{tuteId}": {
+      "schema": { "$ref": "#/entities/TuteResource" },
+      "description": "Protected PDF tutes and lesson notes."
+    },
+    "/recordedVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/RecordedVideo" },
+      "description": "Protected recorded video lessons."
+    },
+    "/youtubeVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/YoutubeVideo" },
+      "description": "Public YouTube lesson embeds."
+    },
+    "/timetables/{entryId}": {
+      "schema": { "$ref": "#/entities/TimetableEntry" },
+      "description": "Public weekly class timetable."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Public class announcements and notices."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form inquiries readable only by admin."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Payment records awaiting or verified by server-side PayHere webhook."
+    },
+    "/websiteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/WebsiteSettings" },
+      "description": "Editable website settings and branding configuration."
+    }
+  }
+}
