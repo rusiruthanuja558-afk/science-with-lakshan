@@ -6,6 +6,7 @@ import {
   Calendar,
   Check,
   CreditCard,
+  FlaskConical,
   LayoutDashboard,
   Lock,
   LogOut,
@@ -26,6 +27,8 @@ import {
   fetchAnnouncements,
   fetchClasses,
   fetchContactMessages,
+  fetchExploreLessons,
+  fetchExploreQuestions,
   fetchProtectedRecordedVideos,
   fetchProtectedTutes,
   fetchProtectedZoomLinks,
@@ -38,6 +41,8 @@ import { parseFriendlyError } from '../lib/firebase';
 import {
   Announcement,
   ContactMessage,
+  ExploreLesson,
+  ExploreQuestion,
   PaymentRecord,
   RecordedVideo,
   Registration,
@@ -60,6 +65,7 @@ import {
   ZoomPanel,
 } from '../components/admin/AdminCmsPanels';
 import { AdminSettingsPanel } from '../components/admin/AdminSettingsPanel';
+import { AdminExplorePanel } from '../components/admin/AdminExplorePanel';
 import { BrandLogo } from '../components/BrandLogo';
 
 type AdminSection =
@@ -67,6 +73,7 @@ type AdminSection =
   | 'registrations'
   | 'students'
   | 'classes'
+  | 'explore'
   | 'zoom'
   | 'tutes'
   | 'videos'
@@ -81,6 +88,7 @@ const NAV_ITEMS: { id: AdminSection; label: string; icon: React.ComponentType<{ 
   { id: 'registrations', label: 'Registrations', icon: Users },
   { id: 'students', label: 'Students & Access', icon: Lock },
   { id: 'classes', label: 'Classes', icon: BookOpen },
+  { id: 'explore', label: 'Explore Science', icon: FlaskConical },
   { id: 'zoom', label: 'Zoom Links', icon: Video },
   { id: 'tutes', label: 'PDF Tutes', icon: BookOpen },
   { id: 'videos', label: 'Recorded Videos', icon: PlayCircle },
@@ -108,6 +116,8 @@ export function AdminDashboardPage() {
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
+  const [exploreLessons, setExploreLessons] = useState<ExploreLesson[]>([]);
+  const [exploreQuestions, setExploreQuestions] = useState<ExploreQuestion[]>([]);
 
   const [regSearch, setRegSearch] = useState('');
   const [regStatusFilter, setRegStatusFilter] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all');
@@ -121,7 +131,7 @@ export function AdminDashboardPage() {
     if (!isAdmin) return;
     setLoading(true);
     try {
-      const [regs, std, cls, zm, tu, vid, yt, tt, ann, msg, pay] = await Promise.all([
+      const [regs, std, cls, zm, tu, vid, yt, tt, ann, msg, pay, exL, exQ] = await Promise.all([
         fetchAllRegistrations().catch(() => []),
         fetchAllStudents().catch(() => []),
         fetchClasses().catch(() => []),
@@ -133,6 +143,8 @@ export function AdminDashboardPage() {
         fetchAnnouncements().catch(() => []),
         fetchContactMessages().catch(() => []),
         fetchAllPayments().catch(() => []),
+        fetchExploreLessons().catch(() => []),
+        fetchExploreQuestions().catch(() => []),
       ]);
       setRegistrations(regs);
       setStudents(std);
@@ -145,6 +157,8 @@ export function AdminDashboardPage() {
       setAnnouncements(ann);
       setMessages(msg);
       setPayments(pay);
+      setExploreLessons(exL);
+      setExploreQuestions(exQ);
     } finally {
       setLoading(false);
     }
@@ -181,23 +195,23 @@ export function AdminDashboardPage() {
   if (!isAdmin) {
     return (
       <div className="max-w-xl mx-auto px-4 py-20">
-        <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-4">
+        <div className="edu-card rounded-2xl p-8 text-center space-y-4">
           <Lock className="w-10 h-10 text-red-600 mx-auto" />
-          <h1 className="text-2xl font-bold text-[#071429]">Administrator Access Required</h1>
-          <p className="text-sm text-slate-600">
+          <h1 className="text-2xl font-bold text-[#183153]">Administrator Access Required</h1>
+          <p className="text-sm text-[#64748B]">
             This dashboard is restricted to verified Science with Lakshan administrator accounts. Student accounts cannot access administrative tools.
           </p>
           <div className="flex justify-center gap-3 pt-2">
             <Link
               to="/student"
-              className="px-5 py-2.5 rounded-lg bg-[#071429] text-white text-sm font-semibold"
+              className="btn-blue-gradient px-5 py-2.5 rounded-xl text-sm font-semibold"
             >
               Go to Student Portal
             </Link>
             <button
               type="button"
               onClick={() => void logout()}
-              className="px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold"
+              className="px-4 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-[#183153] hover:bg-[#F0F9FF] text-sm font-semibold"
             >
               Switch Account
             </button>
@@ -234,14 +248,14 @@ export function AdminDashboardPage() {
   const pendingCount = registrations.filter((r) => r.status === 'pending').length;
 
   return (
-    <div className="min-h-screen bg-[#F4F7FB] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-white flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="lg:w-64 bg-[#071429] text-slate-200 flex flex-col shrink-0">
-        <div className="p-5 border-b border-white/10 flex items-center gap-3">
+      <aside className="lg:w-64 bg-[#F0F9FF] border-b lg:border-b-0 lg:border-r border-[#DDF2FF] text-[#183153] flex flex-col shrink-0">
+        <div className="p-5 border-b border-[#DDF2FF] flex items-center gap-3">
           <BrandLogo size="sm" />
           <div className="min-w-0">
-            <p className="text-sm font-bold text-white truncate">Admin Console</p>
-            <p className="text-xs text-cyan-300 truncate">Science with Lakshan</p>
+            <p className="text-sm font-bold text-[#183153] truncate">Admin Console</p>
+            <p className="text-xs text-[#2196D2] font-medium truncate">Science with Lakshan</p>
           </div>
         </div>
 
@@ -251,10 +265,10 @@ export function AdminDashboardPage() {
               key={id}
               type="button"
               onClick={() => setSection(id)}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors shrink-0 ${
+              className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors shrink-0 ${
                 section === id
-                  ? 'bg-cyan-400 text-[#071429] font-semibold'
-                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                  ? 'btn-blue-gradient font-semibold'
+                  : 'text-[#64748B] hover:bg-white hover:text-[#183153]'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
@@ -263,14 +277,14 @@ export function AdminDashboardPage() {
           ))}
         </nav>
 
-        <div className="p-4 border-t border-white/10 flex items-center justify-between gap-2">
-          <Link to="/" className="text-xs text-slate-300 hover:text-white underline underline-offset-4">
+        <div className="p-4 border-t border-[#DDF2FF] flex items-center justify-between gap-2">
+          <Link to="/" className="text-xs font-medium text-[#2196D2] hover:text-[#183153] underline underline-offset-4">
             Public Site
           </Link>
           <button
             type="button"
             onClick={() => void logout()}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white"
+            className="inline-flex items-center gap-1.5 text-xs text-[#64748B] hover:text-[#183153]"
           >
             <LogOut className="w-3.5 h-3.5" />
             Logout
@@ -279,11 +293,11 @@ export function AdminDashboardPage() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-5 sm:p-8 space-y-6 min-w-0">
+      <main className="flex-1 p-5 sm:p-8 space-y-6 min-w-0 bg-white">
         {toast && (
           <div
             role="status"
-            className={`px-4 py-3 rounded-lg text-sm font-medium border ${
+            className={`px-4 py-3 rounded-xl text-sm font-medium border ${
               toast.isError
                 ? 'bg-red-50 border-red-200 text-red-700'
                 : 'bg-emerald-50 border-emerald-200 text-emerald-800'
@@ -293,16 +307,16 @@ export function AdminDashboardPage() {
           </div>
         )}
 
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DDF2FF] pb-4">
           <div>
-            <p className="text-xs text-slate-500">Signed in as {user.email}</p>
-            <h1 className="text-2xl font-extrabold text-[#071429] tracking-tight">
+            <p className="text-xs text-[#64748B]">Signed in as {user.email}</p>
+            <h1 className="text-2xl font-extrabold text-[#183153] tracking-tight">
               {NAV_ITEMS.find((i) => i.id === section)?.label}
             </h1>
           </div>
           <Link
             to="/student"
-            className="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-[#071429] hover:bg-slate-50"
+            className="px-3.5 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF] text-xs font-semibold text-[#183153] hover:bg-[#DDF2FF] transition-colors"
           >
             Preview Student View
           </Link>
@@ -311,7 +325,7 @@ export function AdminDashboardPage() {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-24 bg-white border border-slate-200 rounded-xl animate-pulse" />
+              <div key={i} className="h-24 bg-[#F0F9FF] border border-[#DDF2FF] rounded-2xl animate-pulse" />
             ))}
           </div>
         ) : (
@@ -319,36 +333,36 @@ export function AdminDashboardPage() {
             {section === 'overview' && (
               <div className="space-y-6">
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
-                  <div className="bg-white border border-slate-200 rounded-xl p-5">
-                    <p className="text-xs text-slate-500">Pending Approvals</p>
-                    <p className="text-3xl font-bold text-[#071429] mt-1">{pendingCount}</p>
+                  <div className="edu-card rounded-2xl p-5">
+                    <p className="text-xs text-[#64748B]">Pending Approvals</p>
+                    <p className="text-3xl font-bold text-[#2196D2] mt-1">{pendingCount}</p>
                   </div>
-                  <div className="bg-white border border-slate-200 rounded-xl p-5">
-                    <p className="text-xs text-slate-500">Approved Students</p>
-                    <p className="text-3xl font-bold text-[#071429] mt-1">{students.length}</p>
+                  <div className="edu-card rounded-2xl p-5">
+                    <p className="text-xs text-[#64748B]">Approved Students</p>
+                    <p className="text-3xl font-bold text-[#183153] mt-1">{students.length}</p>
                   </div>
-                  <div className="bg-white border border-slate-200 rounded-xl p-5">
-                    <p className="text-xs text-slate-500">Active Classes</p>
-                    <p className="text-3xl font-bold text-[#071429] mt-1">{classes.length}</p>
+                  <div className="edu-card rounded-2xl p-5">
+                    <p className="text-xs text-[#64748B]">Active Classes</p>
+                    <p className="text-3xl font-bold text-[#183153] mt-1">{classes.length}</p>
                   </div>
-                  <div className="bg-white border border-slate-200 rounded-xl p-5">
-                    <p className="text-xs text-slate-500">Protected Tutes</p>
-                    <p className="text-3xl font-bold text-[#071429] mt-1">{tutes.length}</p>
+                  <div className="edu-card rounded-2xl p-5">
+                    <p className="text-xs text-[#64748B]">Protected Tutes</p>
+                    <p className="text-3xl font-bold text-[#183153] mt-1">{tutes.length}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 tabular-nums">
-                  <div className="bg-white border border-slate-200 rounded-xl p-5">
-                    <p className="text-xs text-slate-500">Announcements</p>
-                    <p className="text-xl font-bold text-[#071429] mt-1">{announcements.length}</p>
+                  <div className="edu-card rounded-2xl p-5">
+                    <p className="text-xs text-[#64748B]">Announcements</p>
+                    <p className="text-xl font-bold text-[#183153] mt-1">{announcements.length}</p>
                   </div>
-                  <div className="bg-white border border-slate-200 rounded-xl p-5">
-                    <p className="text-xs text-slate-500">Contact Inquiries</p>
-                    <p className="text-xl font-bold text-[#071429] mt-1">{messages.length}</p>
+                  <div className="edu-card rounded-2xl p-5">
+                    <p className="text-xs text-[#64748B]">Contact Inquiries</p>
+                    <p className="text-xl font-bold text-[#183153] mt-1">{messages.length}</p>
                   </div>
-                  <div className="bg-white border border-slate-200 rounded-xl p-5">
-                    <p className="text-xs text-slate-500 flex items-center gap-1">
-                      <CreditCard className="w-3.5 h-3.5" />
+                  <div className="edu-card rounded-2xl p-5">
+                    <p className="text-xs text-[#64748B] flex items-center gap-1">
+                      <CreditCard className="w-3.5 h-3.5 text-[#2196D2]" />
                       Payment Gateway
                     </p>
                     <p className="text-sm font-semibold text-amber-700 mt-1.5">
@@ -363,13 +377,13 @@ export function AdminDashboardPage() {
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-1">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className="w-4 h-4 text-[#2196D2] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="search"
                       value={regSearch}
                       onChange={(e) => setRegSearch(e.target.value)}
                       placeholder="Search by student name, email, phone, or school..."
-                      className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+                      className="w-full pl-9 pr-4 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-sm text-[#183153]"
                     />
                   </div>
                   <select
@@ -377,7 +391,7 @@ export function AdminDashboardPage() {
                     onChange={(e) =>
                       setRegStatusFilter(e.target.value as 'all' | 'pending' | 'approved' | 'rejected')
                     }
-                    className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+                    className="px-3 py-2 rounded-xl border border-[#DDF2FF] bg-white text-sm text-[#183153]"
                   >
                     <option value="all">All Statuses</option>
                     <option value="pending">Pending</option>
@@ -386,11 +400,11 @@ export function AdminDashboardPage() {
                   </select>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <div className="edu-card rounded-2xl overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse min-w-[780px] text-sm">
                       <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+                        <tr className="bg-[#F0F9FF] border-b border-[#DDF2FF] text-xs text-[#64748B]">
                           <th className="py-3 px-4">Student</th>
                           <th className="py-3 px-3">Grade / Mode</th>
                           <th className="py-3 px-3">Preferred Class</th>
@@ -399,29 +413,29 @@ export function AdminDashboardPage() {
                           <th className="py-3 px-4 text-right">Review</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[#DDF2FF]">
                         {filteredRegs.length === 0 ? (
                           <tr>
-                            <td colSpan={6} className="py-10 text-center text-slate-500">
+                            <td colSpan={6} className="py-10 text-center text-[#64748B]">
                               No student registrations found.
                             </td>
                           </tr>
                         ) : (
                           filteredRegs.map((reg) => (
-                            <tr key={reg.id}>
+                            <tr key={reg.id} className="hover:bg-[#F0F9FF]/40">
                               <td className="py-3 px-4">
-                                <p className="font-semibold text-[#071429]">{reg.fullName}</p>
-                                <p className="text-xs text-slate-500 tabular-nums">
+                                <p className="font-semibold text-[#183153]">{reg.fullName}</p>
+                                <p className="text-xs text-[#64748B] tabular-nums">
                                   {reg.mobile} · {reg.email}
                                 </p>
                               </td>
-                              <td className="py-3 px-3">
+                              <td className="py-3 px-3 text-[#183153]">
                                 {reg.grade} · <span className="capitalize">{reg.classType}</span>
                               </td>
-                              <td className="py-3 px-3 text-xs text-slate-700">
+                              <td className="py-3 px-3 text-xs text-[#64748B]">
                                 {reg.preferredClassName}
                               </td>
-                              <td className="py-3 px-3 text-xs text-slate-600">{reg.school}</td>
+                              <td className="py-3 px-3 text-xs text-[#64748B]">{reg.school}</td>
                               <td className="py-3 px-3 capitalize font-semibold">
                                 <span
                                   className={
@@ -439,7 +453,7 @@ export function AdminDashboardPage() {
                                 <button
                                   type="button"
                                   onClick={() => void handleReview(reg, 'approved')}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
                                 >
                                   <Check className="w-3.5 h-3.5" />
                                   Approve
@@ -447,7 +461,7 @@ export function AdminDashboardPage() {
                                 <button
                                   type="button"
                                   onClick={() => void handleReview(reg, 'rejected')}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-red-600 hover:bg-red-700 text-white text-xs font-semibold"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold"
                                 >
                                   <X className="w-3.5 h-3.5" />
                                   Reject
@@ -464,11 +478,11 @@ export function AdminDashboardPage() {
             )}
 
             {section === 'students' && (
-              <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+              <div className="edu-card rounded-2xl overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse min-w-[700px] text-sm">
                     <thead>
-                      <tr className="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+                      <tr className="bg-[#F0F9FF] border-b border-[#DDF2FF] text-xs text-[#64748B]">
                         <th className="py-3 px-4">Student</th>
                         <th className="py-3 px-3">Grade</th>
                         <th className="py-3 px-3">Physical Access</th>
@@ -476,21 +490,21 @@ export function AdminDashboardPage() {
                         <th className="py-3 px-3">PDF Tutes Access</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-[#DDF2FF]">
                       {students.length === 0 ? (
                         <tr>
-                          <td colSpan={5} className="py-10 text-center text-slate-500">
+                          <td colSpan={5} className="py-10 text-center text-[#64748B]">
                             Approve a registration to add students here and control access permissions.
                           </td>
                         </tr>
                       ) : (
                         students.map((st) => (
-                          <tr key={st.uid}>
+                          <tr key={st.uid} className="hover:bg-[#F0F9FF]/40">
                             <td className="py-3 px-4">
-                              <p className="font-semibold text-[#071429]">{st.fullName}</p>
-                              <p className="text-xs text-slate-500">{st.email}</p>
+                              <p className="font-semibold text-[#183153]">{st.fullName}</p>
+                              <p className="text-xs text-[#64748B]">{st.email}</p>
                             </td>
-                            <td className="py-3 px-3">{st.grade}</td>
+                            <td className="py-3 px-3 text-[#183153]">{st.grade}</td>
                             {(
                               [
                                 'hasPhysicalAccess',
@@ -502,10 +516,10 @@ export function AdminDashboardPage() {
                                 <button
                                   type="button"
                                   onClick={() => void handleTogglePerm(st, field)}
-                                  className={`px-3 py-1 rounded text-xs font-semibold border transition-colors ${
+                                  className={`px-3 py-1 rounded-lg text-xs font-semibold border transition-colors ${
                                     st[field]
                                       ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                                      : 'bg-slate-100 border-slate-300 text-slate-600'
+                                      : 'bg-[#F0F9FF] border-[#DDF2FF] text-[#64748B]'
                                   }`}
                                 >
                                   {st[field] ? 'Enabled' : 'Locked'}
@@ -522,6 +536,14 @@ export function AdminDashboardPage() {
             )}
 
             {section === 'classes' && <ClassesPanel classes={classes} onNotify={notify} onRefresh={loadAll} />}
+            {section === 'explore' && (
+              <AdminExplorePanel
+                remoteLessons={exploreLessons}
+                remoteQuestions={exploreQuestions}
+                onNotify={notify}
+                onRefresh={loadAll}
+              />
+            )}
             {section === 'zoom' && <ZoomPanel zoomLinks={zoomLinks} onNotify={notify} onRefresh={loadAll} />}
             {section === 'tutes' && <TutesPanel tutes={tutes} onNotify={notify} onRefresh={loadAll} />}
             {section === 'videos' && <RecordedVideosPanel videos={videos} onNotify={notify} onRefresh={loadAll} />}

@@ -18,6 +18,10 @@ import { ContactPage } from './pages/ContactPage';
 import { LoginPage } from './pages/LoginPage';
 import { StudentDashboardPage } from './pages/StudentDashboardPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { ExploreSciencePage } from './pages/ExploreSciencePage';
+import { BiologyPage } from './pages/explore/BiologyPage';
+import { ChemistryPage } from './pages/explore/ChemistryPage';
+import { PhysicsPage } from './pages/explore/PhysicsPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -140,6 +144,38 @@ export default function App() {
                 element={
                   <PublicLayout>
                     <StudentDashboardPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/explore-science"
+                element={
+                  <PublicLayout>
+                    <ExploreSciencePage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/explore-science/biology"
+                element={
+                  <PublicLayout>
+                    <BiologyPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/explore-science/chemistry"
+                element={
+                  <PublicLayout>
+                    <ChemistryPage />
+                  </PublicLayout>
+                }
+              />
+              <Route
+                path="/explore-science/physics"
+                element={
+                  <PublicLayout>
+                    <PhysicsPage />
                   </PublicLayout>
                 }
               />

@@ -6,13 +6,17 @@ import { BrandLogo } from './BrandLogo';
 
 const PRIMARY_LINKS = [
   { to: '/', label: 'Home', end: true },
-  { to: '/about', label: 'About' },
+  { to: '/explore-science', label: 'Explore Science' },
   { to: '/physical-classes', label: 'Physical' },
   { to: '/online-classes', label: 'Online' },
   { to: '/timetable', label: 'Timetable' },
 ];
 
 const EXTRA_MOBILE_LINKS = [
+  { to: '/explore-science/biology', label: 'Biology – ජීව විද්‍යාව' },
+  { to: '/explore-science/chemistry', label: 'Chemistry – රසායන විද්‍යාව' },
+  { to: '/explore-science/physics', label: 'Physics – භෞතික විද්‍යාව' },
+  { to: '/about', label: 'About Teacher' },
   { to: '/announcements', label: 'Announcements' },
   { to: '/tutes', label: 'PDF Tutes' },
   { to: '/videos', label: 'Video Lessons' },
@@ -29,16 +33,16 @@ export function Navbar() {
   const primaryActionLabel = user ? (isAdmin ? 'Admin Portal' : 'Student Portal') : 'Student Login';
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#071429]/95 backdrop-blur-md border-b border-white/10">
+    <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-[#DDF2FF] shadow-[0_2px_16px_-8px_rgba(33,150,210,0.18)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Brand mark */}
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-cyan-400"
+          className="flex items-center gap-3 whitespace-nowrap shrink-0"
         >
           <BrandLogo size="sm" />
-          <span className="text-sm sm:text-base font-bold tracking-tight text-white">
+          <span className="text-sm sm:text-base font-bold tracking-tight text-[#183153]">
             Science with Lakshan
           </span>
         </Link>
@@ -46,7 +50,7 @@ export function Navbar() {
         {/* Zone 2: 5 concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#64748B]"
         >
           {PRIMARY_LINKS.map((link) => (
             <NavLink
@@ -56,8 +60,8 @@ export function Navbar() {
               className={({ isActive }) =>
                 `whitespace-nowrap shrink-0 transition-colors py-1 border-b-2 ${
                   isActive
-                    ? 'text-white border-cyan-400'
-                    : 'border-transparent hover:text-white hover:border-white/30'
+                    ? 'text-[#2196D2] font-semibold border-[#2196D2]'
+                    : 'border-transparent hover:text-[#183153] hover:border-[#DDF2FF]'
                 }`
               }
             >
@@ -70,7 +74,7 @@ export function Navbar() {
         <div className="flex items-center gap-3 shrink-0">
           <Link
             to={primaryActionTo}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold text-[#071429] bg-cyan-400 hover:bg-cyan-300 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg btn-blue-gradient whitespace-nowrap shrink-0"
           >
             {primaryActionLabel}
           </Link>
@@ -80,7 +84,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-200 hover:bg-white/10 transition-colors"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#183153] hover:bg-[#F0F9FF] transition-colors"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -91,7 +95,7 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden bg-[#071429] border-t border-white/10 px-4 pt-3 pb-5 space-y-1 max-h-[80vh] overflow-y-auto"
+          className="md:hidden bg-white border-t border-[#DDF2FF] px-4 pt-3 pb-5 space-y-1 max-h-[80vh] overflow-y-auto shadow-lg"
         >
           {[...PRIMARY_LINKS, ...EXTRA_MOBILE_LINKS].map((link) => (
             <NavLink
@@ -101,18 +105,20 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 `block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                  isActive ? 'bg-white/10 text-cyan-300' : 'text-slate-200 hover:bg-white/5'
+                  isActive
+                    ? 'bg-[#F0F9FF] text-[#2196D2] font-semibold'
+                    : 'text-[#183153] hover:bg-[#F0F9FF]'
                 }`
               }
             >
               {link.label}
             </NavLink>
           ))}
-          <div className="pt-3 border-t border-white/10">
+          <div className="pt-3 border-t border-[#DDF2FF]">
             <Link
               to={primaryActionTo}
               onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-cyan-400 text-[#071429] text-sm font-semibold"
+              className="flex w-full items-center justify-center px-4 py-2.5 rounded-lg btn-blue-gradient text-sm font-semibold"
             >
               {primaryActionLabel}
             </Link>

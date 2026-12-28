@@ -255,6 +255,49 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["siteName", "teacherName", "qualifications", "university", "subject", "medium", "whatsappNumber", "updatedAt"]
+    },
+    "ExploreLesson": {
+      "title": "ExploreLesson",
+      "description": "Public Explore Science syllabus lesson (Biology, Chemistry, Physics) managed by admin.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string", "enum": ["biology", "chemistry", "physics"] },
+        "grade": { "type": "string", "enum": ["Grade 10", "Grade 11"] },
+        "unitNumber": { "type": "number" },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleSi": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "summarySi": { "type": "string", "minLength": 2, "maxLength": 1500 },
+        "explanationSi": { "type": "string", "maxLength": 6000 },
+        "definitions": { "type": "array" },
+        "diagramSvgKey": { "type": "string", "maxLength": 60 },
+        "diagramUrl": { "type": "string", "maxLength": 1000 },
+        "diagramCaptionSi": { "type": "string", "maxLength": 300 },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "pdfUrl": { "type": "string", "maxLength": 1000 },
+        "isExamFocus": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "grade", "unitNumber", "titleEn", "titleSi", "summarySi", "explanationSi", "definitions", "isExamFocus", "createdAt", "updatedAt"]
+    },
+    "ExploreQuestion": {
+      "title": "ExploreQuestion",
+      "description": "Public Explore Science MCQ or structured practice question with Sinhala explanation.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string", "enum": ["biology", "chemistry", "physics"] },
+        "grade": { "type": "string", "enum": ["Grade 10", "Grade 11"] },
+        "unitNumber": { "type": "number" },
+        "questionType": { "type": "string", "enum": ["mcq", "practice"] },
+        "questionSi": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "number" },
+        "explanationSi": { "type": "string", "maxLength": 2000 },
+        "answerGuideSi": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "grade", "unitNumber", "questionType", "questionSi", "options", "correctIndex", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -313,6 +356,14 @@
     "/websiteSettings/{settingId}": {
       "schema": { "$ref": "#/entities/WebsiteSettings" },
       "description": "Editable website settings and branding configuration."
+    },
+    "/exploreLessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/ExploreLesson" },
+      "description": "Public Explore Science syllabus lessons and teacher-managed resources."
+    },
+    "/exploreQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/ExploreQuestion" },
+      "description": "Public Explore Science MCQ quizzes and practice questions."
     }
   }
 }

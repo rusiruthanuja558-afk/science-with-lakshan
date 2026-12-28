@@ -6,22 +6,26 @@
   --font-sinhala: "Noto Sans Sinhala", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy-950: #050E1D;
-  --color-navy-900: #071429;
-  --color-navy-800: #0B1F3A;
-  --color-navy-700: #13315C;
-  --color-royal-700: #1D4ED8;
-  --color-royal-600: #2563EB;
-  --color-cyan-500: #06B6D4;
-  --color-cyan-400: #22D3EE;
-  --color-gold-500: #E5A93B;
-  --color-canvas: #F4F7FB;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F0F9FF;
+  --color-blue-primary: #2196D2;
+  --color-blue-light: #DDF2FF;
+  --color-blue-accent: #38BDF8;
+  --color-ink-main: #183153;
+  --color-ink-muted: #64748B;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #183153;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #183153;
   }
 
   h1, h2, h3, h4 {
@@ -38,12 +42,47 @@
   }
 }
 
-/* Subtle science grid background for dark navy sections */
+/* Subtle light-blue science blueprint grid */
 .science-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(33, 150, 210, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(33, 150, 210, 0.08) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Soft premium educational card shadow */
+.edu-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DDF2FF;
+  box-shadow: 0 8px 26px -12px rgba(33, 150, 210, 0.16), 0 2px 8px -4px rgba(24, 49, 83, 0.06);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.edu-card:hover {
+  border-color: rgba(33, 150, 210, 0.45);
+  box-shadow: 0 14px 36px -12px rgba(33, 150, 210, 0.24), 0 4px 12px -4px rgba(24, 49, 83, 0.08);
+}
+
+/* Primary blue gradient button */
+.btn-blue-gradient {
+  background: linear-gradient(135deg, #2196D2 0%, #38BDF8 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -6px rgba(33, 150, 210, 0.42);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-blue-gradient:hover {
+  filter: brightness(0.96);
+  box-shadow: 0 12px 26px -6px rgba(33, 150, 210, 0.52);
+  transform: translateY(-1px);
+}
+
+/* Gentle glass panel */
+.edu-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(221, 242, 255, 0.9);
 }
 
 /* Slow ambient drift animation for SVG orbital accents */
@@ -65,17 +104,31 @@
   }
 }
 
+@keyframes soft-drift {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(12px, -10px);
+  }
+}
+
 .animate-slow-orbit {
-  animation: slow-orbit 48s linear infinite;
+  animation: slow-orbit 52s linear infinite;
 }
 
 .animate-gentle-float {
-  animation: gentle-float 6s ease-in-out infinite;
+  animation: gentle-float 7s ease-in-out infinite;
+}
+
+.animate-soft-drift {
+  animation: soft-drift 10s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-slow-orbit,
-  .animate-gentle-float {
+  .animate-gentle-float,
+  .animate-soft-drift {
     animation: none;
   }
   html {
@@ -85,6 +138,6 @@
 
 /* Clean accessible focus rings */
 :focus-visible {
-  outline: 2px solid #06B6D4;
+  outline: 2px solid #2196D2;
   outline-offset: 2px;
 }

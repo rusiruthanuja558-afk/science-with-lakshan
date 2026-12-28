@@ -48,26 +48,26 @@ export function VideosPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-10">
       <div className="space-y-3 max-w-2xl">
-        <p className="text-sm font-semibold text-[#1D4ED8]">Recorded Lessons</p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#071429] tracking-tight">
+        <p className="text-sm font-semibold text-[#2196D2]">Recorded Lessons</p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#183153] tracking-tight">
           Video Lessons
         </h1>
-        <p className="text-slate-600 leading-relaxed">
+        <p className="text-[#64748B] leading-relaxed">
           Replay recorded Science lessons organized by grade and topic. Protected lesson recordings are restricted to approved registered students.
         </p>
       </div>
 
       {!authorized ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-8 sm:p-10 space-y-5">
+        <div className="edu-card rounded-2xl p-8 sm:p-10 space-y-5">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-lg bg-[#071429] text-cyan-300 flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#F0F9FF] border border-[#DDF2FF] text-[#2196D2] flex items-center justify-center shrink-0">
               <Lock className="w-5 h-5" />
             </div>
             <div className="space-y-2">
-              <h2 className="text-xl font-bold text-[#071429]">Approved Students Only</h2>
-              <p className="text-sm text-slate-600 max-w-xl leading-relaxed">
+              <h2 className="text-xl font-bold text-[#183153]">Approved Students Only</h2>
+              <p className="text-sm text-[#64748B] max-w-xl leading-relaxed">
                 Sign in with an approved account to stream recorded class lessons. Looking for free public lessons? Visit our{' '}
-                <Link to="/youtube" className="text-[#1D4ED8] font-semibold underline underline-offset-4">
+                <Link to="/youtube" className="text-[#2196D2] font-semibold underline underline-offset-4">
                   YouTube Videos
                 </Link>{' '}
                 page.
@@ -77,13 +77,13 @@ export function VideosPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               to={user ? '/student' : '/login'}
-              className="px-5 py-2.5 rounded-lg bg-[#071429] text-white text-sm font-semibold hover:bg-[#13315C]"
+              className="btn-blue-gradient px-5 py-2.5 rounded-xl text-sm font-semibold"
             >
               {user ? 'Student Portal' : 'Student Login'}
             </Link>
             <Link
               to="/register?type=online"
-              className="px-5 py-2.5 rounded-lg border border-slate-300 text-[#071429] text-sm font-semibold hover:bg-slate-50"
+              className="px-5 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-[#183153] text-sm font-semibold hover:bg-[#F0F9FF]"
             >
               Register for Classes
             </Link>
@@ -93,21 +93,21 @@ export function VideosPage() {
         <div className="space-y-6">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#2196D2] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search video lessons..."
                 aria-label="Search recorded lessons"
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:border-[#1D4ED8] focus:outline-none"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-sm text-[#183153] focus:border-[#2196D2] focus:outline-none"
               />
             </div>
             <select
               value={gradeFilter}
               onChange={(e) => setGradeFilter(e.target.value)}
               aria-label="Filter recorded lessons by grade"
-              className="px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:border-[#1D4ED8] focus:outline-none"
+              className="px-3.5 py-2.5 rounded-xl border border-[#DDF2FF] bg-white text-sm text-[#183153] focus:border-[#2196D2] focus:outline-none"
             >
               <option value="All">All Grades</option>
               {GRADE_OPTIONS.map((g) => (
@@ -121,13 +121,13 @@ export function VideosPage() {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-64 bg-white border border-slate-200 rounded-xl animate-pulse" />
+                <div key={i} className="h-64 bg-[#F0F9FF] border border-[#DDF2FF] rounded-2xl animate-pulse" />
               ))}
             </div>
           ) : filtered.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-xl p-8">
-              <p className="text-base font-bold text-[#071429]">No recorded video lessons yet</p>
-              <p className="text-sm text-slate-600 mt-1">
+            <div className="edu-card rounded-2xl p-8">
+              <p className="text-base font-bold text-[#183153]">No recorded video lessons yet</p>
+              <p className="text-sm text-[#64748B] mt-1">
                 Recorded lessons added by the teacher through the Admin Dashboard will appear here.
               </p>
             </div>
@@ -138,35 +138,35 @@ export function VideosPage() {
                 return (
                   <article
                     key={video.id}
-                    className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between"
+                    className="edu-card rounded-2xl overflow-hidden flex flex-col justify-between"
                   >
                     <button
                       type="button"
                       onClick={() => setActiveVideo(video)}
                       className="text-left group"
                     >
-                      <div className="relative aspect-video bg-[#071429] flex items-center justify-center overflow-hidden">
+                      <div className="relative aspect-video bg-[#F0F9FF] flex items-center justify-center overflow-hidden border-b border-[#DDF2FF]">
                         {thumb ? (
                           <img
                             src={thumb}
                             alt={video.title}
                             referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                           />
                         ) : (
-                          <PlayCircle className="w-12 h-12 text-cyan-300" />
+                          <PlayCircle className="w-12 h-12 text-[#2196D2]" />
                         )}
                       </div>
                       <div className="p-5 space-y-1.5">
-                        <p className="text-xs text-slate-500 tabular-nums">
+                        <p className="text-xs text-[#64748B] tabular-nums">
                           {video.grade} · {video.category}
                           {video.duration ? ` · ${video.duration}` : ''}
                         </p>
-                        <h2 className="text-base font-bold text-[#071429] group-hover:text-[#1D4ED8] transition-colors">
+                        <h2 className="text-base font-bold text-[#183153] group-hover:text-[#2196D2] transition-colors">
                           {video.title}
                         </h2>
                         {video.description && (
-                          <p className="text-sm text-slate-600 line-clamp-2">{video.description}</p>
+                          <p className="text-sm text-[#64748B] line-clamp-2">{video.description}</p>
                         )}
                       </div>
                     </button>
@@ -181,18 +181,18 @@ export function VideosPage() {
       {/* Video Player Modal */}
       {activeVideo && (
         <div
-          className="fixed inset-0 z-50 bg-[#050E1D]/85 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#183153]/35 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="video-modal-title"
         >
-          <div className="w-full max-w-4xl bg-white rounded-xl overflow-hidden border border-slate-200">
-            <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+          <div className="w-full max-w-4xl bg-white rounded-2xl overflow-hidden border border-[#DDF2FF] shadow-2xl">
+            <div className="px-5 py-4 bg-[#F0F9FF] border-b border-[#DDF2FF] flex items-center justify-between gap-4">
               <div>
-                <h2 id="video-modal-title" className="text-base font-bold text-[#071429]">
+                <h2 id="video-modal-title" className="text-base font-bold text-[#183153]">
                   {activeVideo.title}
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#64748B]">
                   {activeVideo.grade} · {activeVideo.category}
                 </p>
               </div>
@@ -200,7 +200,7 @@ export function VideosPage() {
                 type="button"
                 onClick={() => setActiveVideo(null)}
                 aria-label="Close video player"
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 hover:bg-slate-100"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#183153] hover:bg-[#DDF2FF]"
               >
                 <X className="w-5 h-5" />
               </button>

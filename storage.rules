@@ -49,5 +49,14 @@ service firebase.storage {
         && (request.resource.contentType.matches('video/.*') || request.resource.contentType.matches('image/.*'));
       allow delete: if isAdmin();
     }
+
+    // Public Explore Science diagrams and free syllabus PDFs — admin write only
+    match /explore/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.size < 25 * 1024 * 1024
+        && (request.resource.contentType.matches('image/.*') || request.resource.contentType == 'application/pdf');
+      allow delete: if isAdmin();
+    }
   }
 }

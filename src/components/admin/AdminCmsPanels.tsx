@@ -115,11 +115,11 @@ export function ClassesPanel({
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <div className="edu-card rounded-2xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-[#071429]">Add Physical or Online Class</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-lg font-bold text-[#183153]">Add Physical or Online Class</h2>
+            <p className="text-xs text-[#64748B]">
               Private Zoom links are managed separately under the Zoom Links tab.
             </p>
           </div>
@@ -128,7 +128,7 @@ export function ClassesPanel({
               type="button"
               disabled={busy}
               onClick={() => void handleImport('panhinda')}
-              className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-[#071429] hover:bg-slate-50 disabled:opacity-50"
+              className="px-3 py-1.5 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/50 text-xs font-semibold text-[#183153] hover:bg-[#F0F9FF] disabled:opacity-50"
             >
               Import Panhinda Poster
             </button>
@@ -136,7 +136,7 @@ export function ClassesPanel({
               type="button"
               disabled={busy}
               onClick={() => void handleImport('ism')}
-              className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-[#071429] hover:bg-slate-50 disabled:opacity-50"
+              className="px-3 py-1.5 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/50 text-xs font-semibold text-[#183153] hover:bg-[#F0F9FF] disabled:opacity-50"
             >
               Import ISM PDF Flyer
             </button>
@@ -149,12 +149,12 @@ export function ClassesPanel({
             placeholder="Class Title *"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <select
             value={grade}
             onChange={(e) => setGrade(e.target.value as GradeOption)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             {GRADE_OPTIONS.map((g) => (
               <option key={g} value={g}>{g}</option>
@@ -163,7 +163,7 @@ export function ClassesPanel({
           <select
             value={classType}
             onChange={(e) => setClassType(e.target.value as ClassType)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             <option value="physical">Physical</option>
             <option value="online">Online (Zoom)</option>
@@ -173,12 +173,12 @@ export function ClassesPanel({
             placeholder="Location or Zoom Online *"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <select
             value={day}
             onChange={(e) => setDay(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             {DAYS.map((d) => (
               <option key={d} value={d}>{d}</option>
@@ -190,14 +190,14 @@ export function ClassesPanel({
               placeholder="Start (4:00 PM)"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+              className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
             />
             <input
               type="text"
               placeholder="End (6:30 PM)"
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
-              className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+              className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
             />
           </div>
           <input
@@ -205,19 +205,19 @@ export function ClassesPanel({
             placeholder="Group label (optional)"
             value={groupLabel}
             onChange={(e) => setGroupLabel(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <input
             type="text"
             placeholder="Short description (optional)"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm md:col-span-2"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm md:col-span-2"
           />
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#071429] text-white text-sm font-semibold hover:bg-[#13315C] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg btn-blue-gradient disabled:opacity-50"
           >
             <Plus className="w-4 h-4" />
             Save Class
@@ -225,11 +225,11 @@ export function ClassesPanel({
         </form>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="edu-card rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[680px] text-sm">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+              <tr className="bg-[#F0F9FF] border-b border-[#DDF2FF] text-xs text-[#64748B]">
                 <th className="py-3 px-4">Class</th>
                 <th className="py-3 px-3">Grade</th>
                 <th className="py-3 px-3">Mode</th>
@@ -238,17 +238,17 @@ export function ClassesPanel({
                 <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#DDF2FF]">
               {classes.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-500">
+                  <td colSpan={6} className="py-8 text-center text-[#64748B]">
                     No classes saved yet. Add a class above or import from the official posters.
                   </td>
                 </tr>
               ) : (
                 classes.map((c) => (
                   <tr key={c.id}>
-                    <td className="py-3 px-4 font-semibold text-[#071429]">{c.title}</td>
+                    <td className="py-3 px-4 font-semibold text-[#183153]">{c.title}</td>
                     <td className="py-3 px-3">{c.grade}</td>
                     <td className="py-3 px-3 capitalize">{c.classType}</td>
                     <td className="py-3 px-3 font-mono text-xs tabular-nums">
@@ -323,11 +323,11 @@ export function ZoomPanel({
     <div className="space-y-6">
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+        className="edu-card rounded-2xl p-6 space-y-4"
       >
         <div>
-          <h2 className="text-lg font-bold text-[#071429]">Save Protected Zoom Link</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="text-lg font-bold text-[#183153]">Save Protected Zoom Link</h2>
+          <p className="text-xs text-[#64748B]">
             Strictly hidden from the public; readable only by approved Online Class students and admins.
           </p>
         </div>
@@ -337,19 +337,19 @@ export function ZoomPanel({
             placeholder="Batch ID (e.g. grade10_online)"
             value={classId}
             onChange={(e) => setClassId(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm font-mono"
           />
           <input
             type="text"
             placeholder="Class Name *"
             value={className}
             onChange={(e) => setClassName(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <select
             value={grade}
             onChange={(e) => setGrade(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             {GRADE_OPTIONS.map((g) => (
               <option key={g} value={g}>{g}</option>
@@ -360,49 +360,49 @@ export function ZoomPanel({
             placeholder="https://zoom.us/j/... *"
             value={meetingUrl}
             onChange={(e) => setMeetingUrl(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm md:col-span-2"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm md:col-span-2"
           />
           <input
             type="text"
             placeholder="Meeting ID"
             value={meetingId}
             onChange={(e) => setMeetingId(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm font-mono"
           />
           <input
             type="text"
             placeholder="Passcode"
             value={passcode}
             onChange={(e) => setPasscode(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm font-mono"
           />
           <input
             type="text"
             placeholder="Schedule note"
             value={scheduleNote}
             onChange={(e) => setScheduleNote(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm md:col-span-2"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm md:col-span-2"
           />
         </div>
         <button
           type="submit"
-          className="px-5 py-2 rounded-lg bg-[#071429] text-white text-sm font-semibold hover:bg-[#13315C]"
+          className="px-5 py-2 rounded-lg btn-blue-gradient"
         >
           Save Zoom Link
         </button>
       </form>
 
-      <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
+      <div className="edu-card rounded-2xl divide-y divide-[#DDF2FF]">
         {zoomLinks.length === 0 ? (
-          <p className="p-6 text-sm text-slate-500">No Zoom links configured yet.</p>
+          <p className="p-6 text-sm text-[#64748B]">No Zoom links configured yet.</p>
         ) : (
           zoomLinks.map((z) => (
             <div key={z.id} className="p-5 flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-sm font-bold text-[#071429]">
+                <p className="text-sm font-bold text-[#183153]">
                   {z.className} · {z.grade}
                 </p>
-                <p className="text-xs text-slate-600 font-mono truncate">{z.meetingUrl}</p>
+                <p className="text-xs text-[#64748B] font-mono truncate">{z.meetingUrl}</p>
               </div>
               <button
                 type="button"
@@ -495,11 +495,11 @@ export function TutesPanel({
     <div className="space-y-6">
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+        className="edu-card rounded-2xl p-6 space-y-4"
       >
         <div>
-          <h2 className="text-lg font-bold text-[#071429]">Upload Protected PDF Tute / Note</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="text-lg font-bold text-[#183153]">Upload Protected PDF Tute / Note</h2>
+          <p className="text-xs text-[#64748B]">
             Stored in Firebase Storage &amp; accessible only to students with Tutes permission.
           </p>
         </div>
@@ -509,19 +509,19 @@ export function TutesPanel({
             placeholder="Resource Title *"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <input
             type="text"
             placeholder="Lesson Name *"
             value={lessonName}
             onChange={(e) => setLessonName(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <select
             value={grade}
             onChange={(e) => setGrade(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             {GRADE_OPTIONS.map((g) => (
               <option key={g} value={g}>{g}</option>
@@ -532,17 +532,17 @@ export function TutesPanel({
             placeholder="Category (e.g. Theory Note, Revision, Paper)"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <input
             type="text"
             placeholder="Short description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm md:col-span-2"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm md:col-span-2"
           />
-          <label className="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-slate-400 text-sm text-slate-700 cursor-pointer hover:bg-slate-50">
-            <Upload className="w-4 h-4 text-[#1D4ED8]" />
+          <label className="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-[#2196D2]/40 bg-[#F0F9FF]/40 text-sm text-[#183153] cursor-pointer hover:bg-[#F0F9FF]">
+            <Upload className="w-4 h-4 text-[#2196D2]" />
             <span className="truncate">{file ? file.name : 'Choose PDF file to upload'}</span>
             <input
               type="file"
@@ -556,27 +556,27 @@ export function TutesPanel({
             placeholder="Or paste HTTPS PDF URL"
             value={manualUrl}
             onChange={(e) => setManualUrl(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
         </div>
         <button
           type="submit"
           disabled={uploading}
-          className="px-5 py-2 rounded-lg bg-[#071429] text-white text-sm font-semibold hover:bg-[#13315C] disabled:opacity-50"
+          className="px-5 py-2 rounded-lg btn-blue-gradient disabled:opacity-50"
         >
           {uploading ? 'Uploading...' : 'Save PDF Tute'}
         </button>
       </form>
 
-      <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
+      <div className="edu-card rounded-2xl divide-y divide-[#DDF2FF]">
         {tutes.length === 0 ? (
-          <p className="p-6 text-sm text-slate-500">No PDF tutes uploaded yet.</p>
+          <p className="p-6 text-sm text-[#64748B]">No PDF tutes uploaded yet.</p>
         ) : (
           tutes.map((t) => (
             <div key={t.id} className="p-4 flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-bold text-[#071429]">{t.title}</p>
-                <p className="text-xs text-slate-500 tabular-nums">
+                <p className="text-sm font-bold text-[#183153]">{t.title}</p>
+                <p className="text-xs text-[#64748B] tabular-nums">
                   {t.grade} · {t.lessonName} · {t.category} · {t.uploadDate}
                 </p>
               </div>
@@ -641,21 +641,21 @@ export function RecordedVideosPanel({
     <div className="space-y-6">
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+        className="edu-card rounded-2xl p-6 space-y-4"
       >
-        <h2 className="text-lg font-bold text-[#071429]">Add Protected Recorded Video Lesson</h2>
+        <h2 className="text-lg font-bold text-[#183153]">Add Protected Recorded Video Lesson</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <input
             type="text"
             placeholder="Lesson Title *"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <select
             value={grade}
             onChange={(e) => setGrade(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             {GRADE_OPTIONS.map((g) => (
               <option key={g} value={g}>{g}</option>
@@ -666,47 +666,47 @@ export function RecordedVideosPanel({
             placeholder="Duration (e.g. 1h 45m)"
             value={duration}
             onChange={(e) => setDuration(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <input
             type="url"
             placeholder="Video URL (MP4 / unlisted YouTube) *"
             value={videoUrl}
             onChange={(e) => setVideoUrl(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm md:col-span-2"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm md:col-span-2"
           />
           <input
             type="text"
             placeholder="Category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <input
             type="text"
             placeholder="Description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm md:col-span-3"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm md:col-span-3"
           />
         </div>
         <button
           type="submit"
-          className="px-5 py-2 rounded-lg bg-[#071429] text-white text-sm font-semibold hover:bg-[#13315C]"
+          className="px-5 py-2 rounded-lg btn-blue-gradient"
         >
           Add Recorded Lesson
         </button>
       </form>
 
-      <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
+      <div className="edu-card rounded-2xl divide-y divide-[#DDF2FF]">
         {videos.length === 0 ? (
-          <p className="p-6 text-sm text-slate-500">No recorded lessons added yet.</p>
+          <p className="p-6 text-sm text-[#64748B]">No recorded lessons added yet.</p>
         ) : (
           videos.map((v) => (
             <div key={v.id} className="p-4 flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-bold text-[#071429]">{v.title}</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-sm font-bold text-[#183153]">{v.title}</p>
+                <p className="text-xs text-[#64748B]">
                   {v.grade} · {v.category} {v.duration ? `· ${v.duration}` : ''}
                 </p>
               </div>
@@ -775,28 +775,28 @@ export function YoutubePanel({
     <div className="space-y-6">
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+        className="edu-card rounded-2xl p-6 space-y-4"
       >
-        <h2 className="text-lg font-bold text-[#071429]">Add Public YouTube Video</h2>
+        <h2 className="text-lg font-bold text-[#183153]">Add Public YouTube Video</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input
             type="text"
             placeholder="Video Title *"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <input
             type="url"
             placeholder="https://www.youtube.com/watch?v=... *"
             value={youtubeUrl}
             onChange={(e) => setYoutubeUrl(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <select
             value={grade}
             onChange={(e) => setGrade(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             {GRADE_OPTIONS.map((g) => (
               <option key={g} value={g}>{g}</option>
@@ -807,33 +807,33 @@ export function YoutubePanel({
             placeholder="Category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <input
             type="text"
             placeholder="Description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm md:col-span-2"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm md:col-span-2"
           />
         </div>
         <button
           type="submit"
-          className="px-5 py-2 rounded-lg bg-[#071429] text-white text-sm font-semibold hover:bg-[#13315C]"
+          className="px-5 py-2 rounded-lg btn-blue-gradient"
         >
           Publish YouTube Video
         </button>
       </form>
 
-      <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
+      <div className="edu-card rounded-2xl divide-y divide-[#DDF2FF]">
         {videos.length === 0 ? (
-          <p className="p-6 text-sm text-slate-500">No YouTube videos added yet.</p>
+          <p className="p-6 text-sm text-[#64748B]">No YouTube videos added yet.</p>
         ) : (
           videos.map((v) => (
             <div key={v.id} className="p-4 flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-bold text-[#071429]">{v.title}</p>
-                <p className="text-xs text-slate-500 font-mono">
+                <p className="text-sm font-bold text-[#183153]">{v.title}</p>
+                <p className="text-xs text-[#64748B] font-mono">
                   {v.grade} · ID: {v.youtubeId} · {v.publishedAt}
                 </p>
               </div>
@@ -908,21 +908,21 @@ export function TimetablePanel({
     <div className="space-y-6">
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+        className="edu-card rounded-2xl p-6 space-y-4"
       >
-        <h2 className="text-lg font-bold text-[#071429]">Add Timetable Entry</h2>
+        <h2 className="text-lg font-bold text-[#183153]">Add Timetable Entry</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <input
             type="text"
             placeholder="Class Name *"
             value={className}
             onChange={(e) => setClassName(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <select
             value={grade}
             onChange={(e) => setGrade(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             {GRADE_OPTIONS.map((g) => (
               <option key={g} value={g}>{g}</option>
@@ -931,7 +931,7 @@ export function TimetablePanel({
           <select
             value={day}
             onChange={(e) => setDay(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             {DAYS.map((d) => (
               <option key={d} value={d}>{d}</option>
@@ -942,19 +942,19 @@ export function TimetablePanel({
             placeholder="Start Time *"
             value={startTime}
             onChange={(e) => setStartTime(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <input
             type="text"
             placeholder="End Time *"
             value={endTime}
             onChange={(e) => setEndTime(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm"
           />
           <select
             value={classType}
             onChange={(e) => setClassType(e.target.value as ClassType)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             <option value="physical">Physical</option>
             <option value="online">Online (Zoom)</option>
@@ -964,28 +964,28 @@ export function TimetablePanel({
             placeholder="Location or Online Platform *"
             value={locationOrPlatform}
             onChange={(e) => setLocationOrPlatform(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm md:col-span-3"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm md:col-span-3"
           />
         </div>
         <button
           type="submit"
-          className="px-5 py-2 rounded-lg bg-[#071429] text-white text-sm font-semibold hover:bg-[#13315C]"
+          className="px-5 py-2 rounded-lg btn-blue-gradient"
         >
           Save Timetable Row
         </button>
       </form>
 
-      <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
+      <div className="edu-card rounded-2xl divide-y divide-[#DDF2FF]">
         {entries.length === 0 ? (
-          <p className="p-6 text-sm text-slate-500">No timetable rows saved yet.</p>
+          <p className="p-6 text-sm text-[#64748B]">No timetable rows saved yet.</p>
         ) : (
           entries.map((row) => (
             <div key={row.id} className="p-4 flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-bold text-[#071429]">
+                <p className="text-sm font-bold text-[#183153]">
                   {row.className} · {row.grade}
                 </p>
-                <p className="text-xs text-slate-500 tabular-nums">
+                <p className="text-xs text-[#64748B] tabular-nums">
                   {row.day} {row.startTime}–{row.endTime} · {row.classType} · {row.locationOrPlatform}
                 </p>
               </div>
@@ -1052,21 +1052,21 @@ export function AnnouncementsPanel({
     <div className="space-y-6">
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+        className="edu-card rounded-2xl p-6 space-y-4"
       >
-        <h2 className="text-lg font-bold text-[#071429]">Publish Announcement</h2>
+        <h2 className="text-lg font-bold text-[#183153]">Publish Announcement</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <input
             type="text"
             placeholder="Announcement Title *"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm md:col-span-2"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm md:col-span-2"
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as AnnouncementCategory)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             {ANNOUNCEMENT_CATEGORIES.map((c) => (
               <option key={c} value={c}>{c}</option>
@@ -1075,19 +1075,19 @@ export function AnnouncementsPanel({
           <select
             value={grade}
             onChange={(e) => setGrade(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
           >
             <option value="All Grades">All Grades</option>
             {GRADE_OPTIONS.map((g) => (
               <option key={g} value={g}>{g}</option>
             ))}
           </select>
-          <label className="flex items-center gap-2 text-sm text-slate-700 md:col-span-2">
+          <label className="flex items-center gap-2 text-sm text-[#183153] md:col-span-2">
             <input
               type="checkbox"
               checked={isImportant}
               onChange={(e) => setIsImportant(e.target.checked)}
-              className="rounded border-slate-300"
+              className="rounded border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none"
             />
             Mark as Important notice
           </label>
@@ -1096,29 +1096,29 @@ export function AnnouncementsPanel({
             placeholder="Write announcement in Sinhala or English..."
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 text-sm font-sinhala md:col-span-3"
+            className="px-3 py-2 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] focus:border-[#2196D2] focus:outline-none text-sm font-sinhala md:col-span-3"
           />
         </div>
         <button
           type="submit"
-          className="px-5 py-2 rounded-lg bg-[#071429] text-white text-sm font-semibold hover:bg-[#13315C]"
+          className="px-5 py-2 rounded-lg btn-blue-gradient"
         >
           Publish Notice
         </button>
       </form>
 
-      <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
+      <div className="edu-card rounded-2xl divide-y divide-[#DDF2FF]">
         {items.length === 0 ? (
-          <p className="p-6 text-sm text-slate-500">No announcements published yet.</p>
+          <p className="p-6 text-sm text-[#64748B]">No announcements published yet.</p>
         ) : (
           items.map((a) => (
             <div key={a.id} className="p-4 flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs text-slate-500 tabular-nums">
+                <p className="text-xs text-[#64748B] tabular-nums">
                   {a.category} · {a.grade} · {a.publishedAt}
                 </p>
-                <p className="text-sm font-bold text-[#071429]">{a.title}</p>
-                <p className="text-xs text-slate-600 mt-0.5 line-clamp-2 font-sinhala">{a.body}</p>
+                <p className="text-sm font-bold text-[#183153]">{a.title}</p>
+                <p className="text-xs text-[#64748B] mt-0.5 line-clamp-2 font-sinhala">{a.body}</p>
               </div>
               <button
                 type="button"
@@ -1154,20 +1154,20 @@ export function MessagesAndPaymentsPanel({
 }: NotifyProps & { messages: ContactMessage[]; payments: PaymentRecord[] }) {
   return (
     <div className="space-y-8">
-      <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-        <h2 className="text-lg font-bold text-[#071429]">Contact Inquiries</h2>
+      <section className="edu-card rounded-2xl p-6 space-y-4">
+        <h2 className="text-lg font-bold text-[#183153]">Contact Inquiries</h2>
         {messages.length === 0 ? (
-          <p className="text-sm text-slate-500">No messages received yet.</p>
+          <p className="text-sm text-[#64748B]">No messages received yet.</p>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#DDF2FF]">
             {messages.map((m) => (
               <div key={m.id} className="py-3 flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <p className="text-sm font-bold text-[#071429]">
+                  <p className="text-sm font-bold text-[#183153]">
                     {m.name} · <span className="font-mono font-normal text-xs">{m.mobile}</span>
                   </p>
-                  {m.email && <p className="text-xs text-slate-500">{m.email}</p>}
-                  <p className="text-sm text-slate-700">{m.message}</p>
+                  {m.email && <p className="text-xs text-[#64748B]">{m.email}</p>}
+                  <p className="text-sm text-[#183153]">{m.message}</p>
                 </div>
                 <button
                   type="button"
@@ -1190,28 +1190,28 @@ export function MessagesAndPaymentsPanel({
         )}
       </section>
 
-      <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <section className="edu-card rounded-2xl p-6 space-y-4">
         <div>
-          <h2 className="text-lg font-bold text-[#071429]">Payment Records (PayHere Architecture)</h2>
-          <p className="text-xs text-slate-600 mt-1">
+          <h2 className="text-lg font-bold text-[#183153]">Payment Records (PayHere Architecture)</h2>
+          <p className="text-xs text-[#64748B] mt-1">
             Status: <strong>Pending Integration</strong>. Configure <code>PAYHERE_MERCHANT_ID</code> and{' '}
             <code>PAYHERE_MERCHANT_SECRET</code> in your server environment before accepting live payments. Server-side hash verification is required before marking any transaction verified.
           </p>
         </div>
         {payments.length === 0 ? (
-          <p className="text-sm text-slate-500">No payment records logged yet.</p>
+          <p className="text-sm text-[#64748B]">No payment records logged yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm min-w-[540px]">
               <thead>
-                <tr className="border-b border-slate-200 text-xs text-slate-500">
+                <tr className="border-b border-[#DDF2FF] text-xs text-[#64748B]">
                   <th className="py-2 pr-3">Order ID</th>
                   <th className="py-2 px-3">Class</th>
                   <th className="py-2 px-3">Amount</th>
                   <th className="py-2 pl-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 tabular-nums">
+              <tbody className="divide-y divide-[#DDF2FF] tabular-nums">
                 {payments.map((p) => (
                   <tr key={p.id}>
                     <td className="py-2.5 pr-3 font-mono text-xs">{p.orderId}</td>

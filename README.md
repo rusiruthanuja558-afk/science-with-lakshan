@@ -48,7 +48,7 @@ Recommended Node.js version: **Node 20 LTS or 22 LTS**.
    - **Build output directory**: `dist`
    - **Node version**: `20` or `22`
 3. Add the `VITE_FIREBASE_*` environment variables in Cloudflare Pages → **Settings → Environment variables**.
-4. Direct navigation to nested routes (`/about`, `/student`, `/admin`, etc.) works automatically via `public/_redirects`.
+4. Direct navigation to nested routes (`/about`, `/student`, `/admin`, etc.) works automatically via `wrangler.jsonc` (`assets.not_found_handling: "single-page-application"`) on Cloudflare Workers Static Assets, and natively on Cloudflare Pages (no `_redirects` catch-all rule is used, avoiding Cloudflare error `100324`).
 
 ## 5. PayHere Payment Gateway (Pending Integration)
 

@@ -8,5 +8,9 @@
   <url><loc>https://sciencewithlakshan.pages.dev/timetable</loc><priority>0.8</priority></url>
   <url><loc>https://sciencewithlakshan.pages.dev/announcements</loc><priority>0.8</priority></url>
   <url><loc>https://sciencewithlakshan.pages.dev/youtube</loc><priority>0.7</priority></url>
+  <url><loc>https://sciencewithlakshan.pages.dev/explore-science</loc><priority>0.9</priority></url>
+  <url><loc>https://sciencewithlakshan.pages.dev/explore-science/biology</loc><priority>0.9</priority></url>
+  <url><loc>https://sciencewithlakshan.pages.dev/explore-science/chemistry</loc><priority>0.9</priority></url>
+  <url><loc>https://sciencewithlakshan.pages.dev/explore-science/physics</loc><priority>0.9</priority></url>
   <url><loc>https://sciencewithlakshan.pages.dev/contact</loc><priority>0.8</priority></url>
 </urlset>

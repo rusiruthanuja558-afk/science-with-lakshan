@@ -83,24 +83,26 @@ export function LoginPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] grid grid-cols-1 lg:grid-cols-12">
       {/* Left branding panel */}
-      <div className="hidden lg:flex lg:col-span-5 relative bg-[#071429] text-white p-12 flex-col justify-between overflow-hidden">
+      <div className="hidden lg:flex lg:col-span-5 relative bg-gradient-to-br from-[#F0F9FF] via-[#E6F5FF] to-[#DDF2FF] text-[#183153] p-12 flex-col justify-between overflow-hidden border-r border-[#DDF2FF]">
         <ScienceBackground />
         <div className="relative space-y-6">
           <BrandLogo size="xl" />
           <div className="space-y-2">
-            <h1 className="text-3xl font-extrabold tracking-tight">Science with Lakshan</h1>
-            <p className="text-cyan-300 font-sinhala text-base">
+            <h1 className="text-3xl font-extrabold tracking-tight text-[#183153]">
+              Science with Lakshan
+            </h1>
+            <p className="text-[#2196D2] font-semibold font-sinhala text-base">
               සාමාන්‍ය පෙළ විද්‍යාව — සිංහල මාධ්‍ය ශිෂ්‍ය ද්වාරය
             </p>
           </div>
-          <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
+          <p className="text-sm text-[#64748B] leading-relaxed max-w-sm">
             Sign in securely to track your class registrations, check timetables, download approved PDF tutes, replay recorded lessons, and join protected Zoom sessions.
           </p>
         </div>
 
-        <div className="relative text-xs text-slate-400 space-y-1">
-          <p className="flex items-center gap-2 text-slate-300">
-            <Lock className="w-3.5 h-3.5 text-cyan-300" />
+        <div className="relative text-xs text-[#64748B] space-y-1">
+          <p className="flex items-center gap-2 text-[#183153] font-medium">
+            <Lock className="w-3.5 h-3.5 text-[#2196D2]" />
             Protected by Firebase Authentication &amp; Role-Based Security
           </p>
           <p>Students cannot select administrator privileges during registration.</p>
@@ -108,23 +110,23 @@ export function LoginPage() {
       </div>
 
       {/* Right auth card */}
-      <div className="lg:col-span-7 flex items-center justify-center p-6 sm:p-10 bg-[#F4F7FB]">
-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl p-7 sm:p-8 space-y-6">
+      <div className="lg:col-span-7 flex items-center justify-center p-6 sm:p-10 bg-white">
+        <div className="w-full max-w-md edu-card rounded-2xl p-7 sm:p-8 space-y-6">
           <div className="flex items-center gap-3 lg:hidden">
             <BrandLogo size="md" />
             <div>
-              <p className="text-base font-bold text-[#071429]">Science with Lakshan</p>
-              <p className="text-xs text-slate-500">Student &amp; Teacher Portal</p>
+              <p className="text-base font-bold text-[#183153]">Science with Lakshan</p>
+              <p className="text-xs text-[#64748B]">Student &amp; Teacher Portal</p>
             </div>
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-2xl font-extrabold text-[#071429] tracking-tight">
+            <h2 className="text-2xl font-extrabold text-[#183153] tracking-tight">
               {mode === 'login' && 'Sign in to your account'}
               {mode === 'register' && 'Create a student account'}
               {mode === 'reset' && 'Reset your password'}
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#64748B]">
               {mode === 'login' && 'Use Google Sign-In or your registered email address.'}
               {mode === 'register' && 'Individual accounts are created with Student access.'}
               {mode === 'reset' && 'Enter your email to receive a password reset link.'}
@@ -136,7 +138,7 @@ export function LoginPage() {
             type="button"
             onClick={() => void handleGoogle()}
             disabled={busy}
-            className="w-full py-2.5 px-4 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-60 text-sm font-semibold text-[#071429] flex items-center justify-center gap-2.5 transition-colors"
+            className="w-full py-2.5 px-4 rounded-xl border border-[#DDF2FF] bg-white hover:bg-[#F0F9FF] disabled:opacity-60 text-sm font-semibold text-[#183153] flex items-center justify-center gap-2.5 transition-colors shadow-[0_4px_12px_-6px_rgba(33,150,210,0.2)]"
           >
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -160,13 +162,13 @@ export function LoginPage() {
           </button>
 
           <div className="relative flex items-center">
-            <div className="flex-1 border-t border-slate-200" />
-            <span className="px-3 text-xs text-slate-400">or with email</span>
-            <div className="flex-1 border-t border-slate-200" />
+            <div className="flex-1 border-t border-[#DDF2FF]" />
+            <span className="px-3 text-xs text-[#64748B]">or with email</span>
+            <div className="flex-1 border-t border-[#DDF2FF]" />
           </div>
 
           {/* Mode Tabs */}
-          <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-lg text-xs font-semibold">
+          <div className="grid grid-cols-3 gap-1 p-1 bg-[#F0F9FF] border border-[#DDF2FF] rounded-xl text-xs font-semibold">
             {(['login', 'register', 'reset'] as const).map((m) => (
               <button
                 key={m}
@@ -176,8 +178,10 @@ export function LoginPage() {
                   setError('');
                   setInfo('');
                 }}
-                className={`py-2 rounded-md capitalize transition-colors ${
-                  mode === m ? 'bg-white text-[#071429] shadow-sm' : 'text-slate-600 hover:text-[#071429]'
+                className={`py-2 rounded-lg capitalize transition-colors ${
+                  mode === m
+                    ? 'bg-white text-[#2196D2] shadow-[0_2px_8px_-2px_rgba(33,150,210,0.22)]'
+                    : 'text-[#64748B] hover:text-[#183153]'
                 }`}
               >
                 {m === 'reset' ? 'Reset' : m}
@@ -188,7 +192,7 @@ export function LoginPage() {
           <form onSubmit={(e) => void handleEmailSubmit(e)} className="space-y-4">
             {mode === 'register' && (
               <div>
-                <label htmlFor="auth-name" className="block text-sm font-medium text-slate-700 mb-1">
+                <label htmlFor="auth-name" className="block text-sm font-medium text-[#183153] mb-1">
                   Full Name
                 </label>
                 <input
@@ -197,13 +201,13 @@ export function LoginPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Student full name"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#1D4ED8] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-sm text-[#183153] focus:border-[#2196D2] focus:outline-none"
                 />
               </div>
             )}
 
             <div>
-              <label htmlFor="auth-email" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="auth-email" className="block text-sm font-medium text-[#183153] mb-1">
                 Email Address
               </label>
               <input
@@ -213,13 +217,13 @@ export function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 autoComplete="email"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#1D4ED8] focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-sm text-[#183153] focus:border-[#2196D2] focus:outline-none"
               />
             </div>
 
             {mode !== 'reset' && (
               <div>
-                <label htmlFor="auth-password" className="block text-sm font-medium text-slate-700 mb-1">
+                <label htmlFor="auth-password" className="block text-sm font-medium text-[#183153] mb-1">
                   Password
                 </label>
                 <input
@@ -229,19 +233,19 @@ export function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#1D4ED8] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-sm text-[#183153] focus:border-[#2196D2] focus:outline-none"
                 />
               </div>
             )}
 
             {error && (
-              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed">
+              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed">
                 {error}
               </div>
             )}
 
             {info && (
-              <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 flex items-start gap-2 leading-relaxed">
+              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 flex items-start gap-2 leading-relaxed">
                 <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{info}</span>
               </div>
@@ -250,7 +254,7 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full py-2.5 rounded-lg bg-[#071429] hover:bg-[#13315C] disabled:opacity-60 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2"
+              className="btn-blue-gradient w-full py-2.5 rounded-xl disabled:opacity-60 text-sm font-semibold inline-flex items-center justify-center gap-2"
             >
               <Mail className="w-4 h-4" />
               {busy
@@ -263,9 +267,9 @@ export function LoginPage() {
             </button>
           </form>
 
-          <p className="text-xs text-slate-500 text-center">
+          <p className="text-xs text-[#64748B] text-center">
             Looking to register for a class batch?{' '}
-            <Link to="/register" className="text-[#1D4ED8] font-semibold hover:underline">
+            <Link to="/register" className="text-[#2196D2] font-semibold hover:underline">
               Open Class Registration
             </Link>
           </p>

@@ -280,6 +280,48 @@ service cloud.firestore {
         data.updatedAt == request.time;
     }
 
+    function isValidExploreLesson(data) {
+      return data.keys().hasAll(['subject', 'grade', 'unitNumber', 'titleEn', 'titleSi', 'summarySi', 'explanationSi', 'definitions', 'isExamFocus', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'subject', 'grade', 'unitNumber', 'titleEn', 'titleSi', 'summarySi', 'explanationSi',
+          'definitions', 'diagramSvgKey', 'diagramUrl', 'diagramCaptionSi', 'videoUrl', 'pdfUrl',
+          'isExamFocus', 'createdAt', 'updatedAt'
+        ]) &&
+        data.subject in ['biology', 'chemistry', 'physics'] &&
+        data.grade in ['Grade 10', 'Grade 11'] &&
+        data.unitNumber is number && data.unitNumber >= 1 && data.unitNumber <= 30 &&
+        isStr(data.titleEn, 2, 180) &&
+        isStr(data.titleSi, 2, 200) &&
+        isStr(data.summarySi, 2, 1500) &&
+        isStr(data.explanationSi, 0, 6000) &&
+        data.definitions is list && data.definitions.size() <= 30 &&
+        isOptStr(data, 'diagramSvgKey', 60) &&
+        isOptStr(data, 'diagramUrl', 1000) &&
+        isOptStr(data, 'diagramCaptionSi', 300) &&
+        isOptStr(data, 'videoUrl', 1000) &&
+        isOptStr(data, 'pdfUrl', 1000) &&
+        data.isExamFocus is bool &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidExploreQuestion(data) {
+      return data.keys().hasAll(['subject', 'grade', 'unitNumber', 'questionType', 'questionSi', 'options', 'correctIndex', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'subject', 'grade', 'unitNumber', 'questionType', 'questionSi', 'options',
+          'correctIndex', 'explanationSi', 'answerGuideSi', 'createdAt', 'updatedAt'
+        ]) &&
+        data.subject in ['biology', 'chemistry', 'physics'] &&
+        data.grade in ['Grade 10', 'Grade 11'] &&
+        data.unitNumber is number && data.unitNumber >= 1 && data.unitNumber <= 30 &&
+        data.questionType in ['mcq', 'practice'] &&
+        isStr(data.questionSi, 5, 1200) &&
+        data.options is list && data.options.size() <= 6 &&
+        data.correctIndex is number && data.correctIndex >= 0 && data.correctIndex <= 5 &&
+        isOptStr(data, 'explanationSi', 2000) &&
+        isOptStr(data, 'answerGuideSi', 3000) &&
+        data.updatedAt == request.time;
+    }
+
     // ------------------------------------------------------------------
     // Collection Rules
     // ------------------------------------------------------------------
@@ -405,6 +447,22 @@ service cloud.firestore {
       allow list: if true;
       allow create, update: if isValidId(settingId) && isAdmin() && isValidSettings(incoming());
       allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    match /exploreLessons/{lessonId} {
+      allow get: if isValidId(lessonId);
+      allow list: if true;
+      allow create: if isValidId(lessonId) && isAdmin() && isValidExploreLesson(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(lessonId) && isAdmin() && isValidExploreLesson(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(lessonId) && isAdmin();
+    }
+
+    match /exploreQuestions/{questionId} {
+      allow get: if isValidId(questionId);
+      allow list: if true;
+      allow create: if isValidId(questionId) && isAdmin() && isValidExploreQuestion(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(questionId) && isAdmin() && isValidExploreQuestion(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(questionId) && isAdmin();
     }
   }
 }

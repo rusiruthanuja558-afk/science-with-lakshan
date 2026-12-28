@@ -4,7 +4,7 @@ import { Navbar } from './Navbar';
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F7FB] text-[#0B1F3A]">
+    <div className="min-h-screen flex flex-col bg-white text-[#183153]">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

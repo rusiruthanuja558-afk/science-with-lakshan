@@ -24,7 +24,7 @@ export function BrandLogo({ size = 'md', className = '' }: BrandLogoProps) {
   if (failed) {
     return (
       <div
-        className={`${SIZE_MAP[size]} rounded-full bg-[#071429] border border-[#E5A93B]/60 flex items-center justify-center text-[#38BDF8] shrink-0 ${className}`}
+        className={`${SIZE_MAP[size]} rounded-full bg-[#F0F9FF] border border-[#DDF2FF] flex items-center justify-center text-[#2196D2] shrink-0 ${className}`}
         aria-label="Science with Lakshan logo"
       >
         <FlaskConical className="w-1/2 h-1/2" />
@@ -34,7 +34,7 @@ export function BrandLogo({ size = 'md', className = '' }: BrandLogoProps) {
 
   return (
     <div
-      className={`${SIZE_MAP[size]} rounded-full overflow-hidden bg-white ring-1 ring-[#E5A93B]/40 shrink-0 ${className}`}
+      className={`${SIZE_MAP[size]} rounded-full overflow-hidden bg-white ring-2 ring-[#DDF2FF] shadow-[0_4px_12px_-4px_rgba(33,150,210,0.3)] shrink-0 ${className}`}
     >
       <img
         src={src}

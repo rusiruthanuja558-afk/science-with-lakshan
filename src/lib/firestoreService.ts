@@ -20,6 +20,8 @@ import {
   Announcement,
   ContactMessage,
   DEFAULT_WEBSITE_SETTINGS,
+  ExploreLesson,
+  ExploreQuestion,
   PaymentRecord,
   RecordedVideo,
   Registration,
@@ -750,4 +752,156 @@ export async function importOfficialPosterSchedules(instituteFilter: 'panhinda' 
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, 'classes');
   }
+}
+
+// ------------------------------------------------------------------
+// Explore Science (Lessons, Diagrams, Resources, MCQ & Practice)
+// ------------------------------------------------------------------
+export async function fetchExploreLessons(): Promise<ExploreLesson[]> {
+  const path = 'exploreLessons';
+  try {
+    const snap = await getDocs(query(collection(db, path), limit(100)));
+    return snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<ExploreLesson, 'id'>) }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
+export async function upsertExploreLesson(
+  data: Omit<ExploreLesson, 'id' | 'createdAt' | 'updatedAt' | 'isOfficialBaseline'>,
+  id?: string
+): Promise<string> {
+  const path = id ? `exploreLessons/${id}` : 'exploreLessons';
+  try {
+    const cleanDefinitions = (data.definitions || [])
+      .filter((d) => d.termSi.trim() || d.termEn.trim())
+      .slice(0, 30)
+      .map((d) => ({
+        termEn: sanitizeText(d.termEn || '', 120),
+        termSi: sanitizeText(d.termSi || '', 140),
+        definitionSi: sanitizeText(d.definitionSi || '', 600),
+      }));
+
+    const payload: Record<string, unknown> = {
+      subject: data.subject,
+      grade: data.grade,
+      unitNumber: Number.isFinite(data.unitNumber) ? Math.max(1, Math.min(30, Math.round(data.unitNumber))) : 1,
+      titleEn: sanitizeText(data.titleEn, 180),
+      titleSi: sanitizeText(data.titleSi, 200),
+      summarySi: sanitizeText(data.summarySi, 1500),
+      explanationSi: sanitizeText(data.explanationSi || '', 6000),
+      definitions: cleanDefinitions,
+      isExamFocus: Boolean(data.isExamFocus),
+      updatedAt: serverTimestamp(),
+    };
+    if (data.diagramSvgKey) payload.diagramSvgKey = sanitizeText(data.diagramSvgKey, 60);
+    if (data.diagramUrl) payload.diagramUrl = sanitizeText(data.diagramUrl, 1000);
+    if (data.diagramCaptionSi) payload.diagramCaptionSi = sanitizeText(data.diagramCaptionSi, 300);
+    if (data.videoUrl) payload.videoUrl = sanitizeText(data.videoUrl, 1000);
+    if (data.pdfUrl) payload.pdfUrl = sanitizeText(data.pdfUrl, 1000);
+
+    if (id) {
+      const safeId = sanitizeText(id, 128).replace(/[^a-zA-Z0-9_-]/g, '_');
+      const docRef = doc(db, 'exploreLessons', safeId);
+      const existing = await getDoc(docRef);
+      if (existing.exists()) {
+        await updateDoc(docRef, payload);
+      } else {
+        await setDoc(docRef, { ...payload, createdAt: serverTimestamp() });
+      }
+      return safeId;
+    }
+
+    const created = await addDoc(collection(db, 'exploreLessons'), {
+      ...payload,
+      createdAt: serverTimestamp(),
+    });
+    return created.id;
+  } catch (error) {
+    handleFirestoreError(error, id ? OperationType.UPDATE : OperationType.CREATE, path);
+  }
+}
+
+export async function deleteExploreLesson(id: string): Promise<void> {
+  try {
+    await deleteDoc(doc(db, 'exploreLessons', id));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `exploreLessons/${id}`);
+  }
+}
+
+export async function fetchExploreQuestions(): Promise<ExploreQuestion[]> {
+  const path = 'exploreQuestions';
+  try {
+    const snap = await getDocs(query(collection(db, path), limit(150)));
+    return snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<ExploreQuestion, 'id'>) }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
+export async function upsertExploreQuestion(
+  data: Omit<ExploreQuestion, 'id' | 'createdAt' | 'updatedAt' | 'isOfficialBaseline'>,
+  id?: string
+): Promise<string> {
+  const path = id ? `exploreQuestions/${id}` : 'exploreQuestions';
+  try {
+    const cleanOptions =
+      data.questionType === 'mcq'
+        ? (data.options || []).map((o) => sanitizeText(o, 400)).filter(Boolean).slice(0, 6)
+        : [];
+    const safeCorrectIdx =
+      cleanOptions.length > 0 ? Math.max(0, Math.min(cleanOptions.length - 1, data.correctIndex || 0)) : 0;
+
+    const payload: Record<string, unknown> = {
+      subject: data.subject,
+      grade: data.grade,
+      unitNumber: Number.isFinite(data.unitNumber) ? Math.max(1, Math.min(30, Math.round(data.unitNumber))) : 1,
+      questionType: data.questionType,
+      questionSi: sanitizeText(data.questionSi, 1200),
+      options: cleanOptions,
+      correctIndex: safeCorrectIdx,
+      explanationSi: sanitizeText(data.explanationSi || '', 2000),
+      answerGuideSi: sanitizeText(data.answerGuideSi || '', 3000),
+      updatedAt: serverTimestamp(),
+    };
+
+    if (id) {
+      const safeId = sanitizeText(id, 128).replace(/[^a-zA-Z0-9_-]/g, '_');
+      const docRef = doc(db, 'exploreQuestions', safeId);
+      const existing = await getDoc(docRef);
+      if (existing.exists()) {
+        await updateDoc(docRef, payload);
+      } else {
+        await setDoc(docRef, { ...payload, createdAt: serverTimestamp() });
+      }
+      return safeId;
+    }
+
+    const created = await addDoc(collection(db, 'exploreQuestions'), {
+      ...payload,
+      createdAt: serverTimestamp(),
+    });
+    return created.id;
+  } catch (error) {
+    handleFirestoreError(error, id ? OperationType.UPDATE : OperationType.CREATE, path);
+  }
+}
+
+export async function deleteExploreQuestion(id: string): Promise<void> {
+  try {
+    await deleteDoc(doc(db, 'exploreQuestions', id));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `exploreQuestions/${id}`);
+  }
+}
+
+export async function uploadExploreAssetFile(file: File): Promise<string> {
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const storagePath = `explore/${Date.now()}_${safeName}`;
+  const fileRef = ref(storage, storagePath);
+  await uploadBytes(fileRef, file, {
+    contentType: file.type || (file.name.endsWith('.pdf') ? 'application/pdf' : 'image/png'),
+  });
+  return getDownloadURL(fileRef);
 }

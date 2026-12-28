@@ -53,124 +53,124 @@ export function AdminSettingsPanel({
   return (
     <form
       onSubmit={(e) => void handleSave(e)}
-      className="bg-white border border-slate-200 rounded-xl p-6 space-y-6"
+      className="edu-card rounded-2xl p-6 space-y-6"
     >
       <div>
-        <h2 className="text-lg font-bold text-[#071429]">Website Settings &amp; Branding</h2>
-        <p className="text-xs text-slate-500">
+        <h2 className="text-lg font-bold text-[#183153]">Website Settings &amp; Branding</h2>
+        <p className="text-xs text-[#64748B]">
           Update teacher profile text, photographs, logo, WhatsApp number, and social media URLs without editing source code.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Website Name</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">Website Name</label>
           <input
             type="text"
             value={form.siteName}
             onChange={(e) => setForm({ ...form, siteName: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm focus:border-[#2196D2] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Tagline</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">Tagline</label>
           <input
             type="text"
             value={form.tagline}
             onChange={(e) => setForm({ ...form, tagline: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm focus:border-[#2196D2] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Teacher Name</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">Teacher Name</label>
           <input
             type="text"
             value={form.teacherName}
             onChange={(e) => setForm({ ...form, teacherName: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm focus:border-[#2196D2] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Qualifications</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">Qualifications</label>
           <input
             type="text"
             value={form.qualifications}
             onChange={(e) => setForm({ ...form, qualifications: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm focus:border-[#2196D2] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">University</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">University</label>
           <input
             type="text"
             value={form.university}
             onChange={(e) => setForm({ ...form, university: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm focus:border-[#2196D2] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Official WhatsApp</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">Official WhatsApp</label>
           <input
             type="text"
             value={form.whatsappNumber}
             onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm tabular-nums"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm tabular-nums focus:border-[#2196D2] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Facebook Profile URL</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">Facebook Profile URL</label>
           <input
             type="url"
             placeholder="https://facebook.com/..."
             value={form.facebookUrl}
             onChange={(e) => setForm({ ...form, facebookUrl: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm focus:border-[#2196D2] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">TikTok Profile URL</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">TikTok Profile URL</label>
           <input
             type="url"
             placeholder="https://tiktok.com/@..."
             value={form.tiktokUrl}
             onChange={(e) => setForm({ ...form, tiktokUrl: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm focus:border-[#2196D2] focus:outline-none"
           />
         </div>
       </div>
 
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Sinhala Introduction</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">Sinhala Introduction</label>
           <textarea
             rows={4}
             value={form.aboutSinhala}
             onChange={(e) => setForm({ ...form, aboutSinhala: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-sinhala"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm font-sinhala focus:border-[#2196D2] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">English Introduction</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">English Introduction</label>
           <textarea
             rows={3}
             value={form.aboutEnglish}
             onChange={(e) => setForm({ ...form, aboutEnglish: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm focus:border-[#2196D2] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Online Classes Overview</label>
+          <label className="block text-xs font-semibold text-[#183153] mb-1">Online Classes Overview</label>
           <textarea
             rows={2}
             value={form.onlineOverview}
             onChange={(e) => setForm({ ...form, onlineOverview: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            className="w-full px-3 py-2 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-sm focus:border-[#2196D2] focus:outline-none"
           />
         </div>
       </div>
 
       {/* Branding Uploads */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#DDF2FF]">
         {(
           [
             { key: 'logoUrl', label: 'Official Logo' },
@@ -179,15 +179,15 @@ export function AdminSettingsPanel({
           ] as const
         ).map(({ key, label }) => (
           <div key={key} className="space-y-2">
-            <p className="text-xs font-semibold text-slate-600">{label}</p>
+            <p className="text-xs font-semibold text-[#183153]">{label}</p>
             <input
               type="text"
               value={form[key]}
               onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-              className="w-full px-2.5 py-1.5 rounded border border-slate-300 text-xs font-mono"
+              className="w-full px-2.5 py-1.5 rounded-lg border border-[#DDF2FF] bg-[#F0F9FF]/40 focus:bg-white text-[#183153] text-xs font-mono focus:border-[#2196D2] focus:outline-none"
             />
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-[#071429] cursor-pointer hover:bg-slate-50">
-              <Upload className="w-3.5 h-3.5 text-[#1D4ED8]" />
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#DDF2FF] bg-[#F0F9FF] text-xs font-semibold text-[#183153] cursor-pointer hover:bg-[#DDF2FF]/70 transition-colors">
+              <Upload className="w-3.5 h-3.5 text-[#2196D2]" />
               {uploadingSlot === key ? 'Uploading...' : 'Replace Image'}
               <input
                 type="file"
@@ -203,7 +203,7 @@ export function AdminSettingsPanel({
       <button
         type="submit"
         disabled={saving}
-        className="px-6 py-2.5 rounded-lg bg-[#071429] hover:bg-[#13315C] disabled:opacity-60 text-white text-sm font-bold"
+        className="px-6 py-2.5 rounded-xl btn-blue-gradient disabled:opacity-60 text-sm font-bold"
       >
         {saving ? 'Saving...' : 'Save Website Settings'}
       </button>

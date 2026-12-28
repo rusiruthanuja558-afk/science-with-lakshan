@@ -183,6 +183,67 @@ export interface PaymentRecord {
   updatedAt?: unknown;
 }
 
+export type ScienceSubject = 'biology' | 'chemistry' | 'physics';
+export type OLGrade = 'Grade 10' | 'Grade 11';
+export type ExploreQuestionType = 'mcq' | 'practice';
+
+export interface ExploreDefinition {
+  termEn: string;
+  termSi: string;
+  definitionSi: string;
+}
+
+export interface ExploreLesson {
+  id: string;
+  subject: ScienceSubject;
+  grade: OLGrade;
+  unitNumber: number;
+  titleEn: string;
+  titleSi: string;
+  summarySi: string;
+  explanationSi: string;
+  definitions: ExploreDefinition[];
+  diagramSvgKey?: string;
+  diagramUrl?: string;
+  diagramCaptionSi?: string;
+  videoUrl?: string;
+  pdfUrl?: string;
+  isExamFocus: boolean;
+  isOfficialBaseline?: boolean;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface ExploreQuestion {
+  id: string;
+  subject: ScienceSubject;
+  grade: OLGrade;
+  unitNumber: number;
+  questionType: ExploreQuestionType;
+  questionSi: string;
+  options: string[];
+  correctIndex: number;
+  explanationSi: string;
+  answerGuideSi: string;
+  isOfficialBaseline?: boolean;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface SubjectMeta {
+  id: ScienceSubject;
+  titleEn: string;
+  titleSi: string;
+  taglineSi: string;
+  overviewSi: string;
+  accentHex: string;
+  accentLightClass: string;
+  accentTextClass: string;
+  accentBorderClass: string;
+  accentBadgeBgClass: string;
+  route: string;
+}
+
 export interface WebsiteSettings {
   siteName: string;
   tagline: string;
